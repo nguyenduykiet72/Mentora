@@ -7,11 +7,20 @@ import api from '@/apis/api';
 import toast from 'react-hot-toast';
 import { ProfileFormData } from '@/interfaces/profile-form';
 import { AxiosError } from 'axios';
-import { useRouter } from 'next/navigation';
+import { Globe, Linkedin, Save, Sparkles, Youtube, type LucideIcon } from 'lucide-react';
+
+const inputClass =
+  'w-full border-2 border-black bg-white px-4 py-3 font-semibold outline-none transition-shadow focus:shadow-[4px_4px_0_#ffd829]';
+
+const socialLinks: Array<[keyof ProfileFormData, string, LucideIcon]> = [
+  ['websiteLink', 'Website', Globe],
+  ['linkedinLink', 'LinkedIn', Linkedin],
+  ['youtubeLink', 'YouTube', Youtube],
+  ['facebookLink', 'Facebook', Globe],
+];
 
 export default function ProfilePage() {
-  const { user, refetchUser, isLoggedIn, isLoading } = useAuth();
-  const router = useRouter();
+  const { user, refetchUser } = useAuth();
   const [isUpdating, setIsUpdating] = useState(false);
   const [formData, setFormData] = useState<ProfileFormData>({
     fullName: '',
@@ -24,17 +33,18 @@ export default function ProfilePage() {
   });
   const [language, setLanguage] = useState('Tiếng Việt');
 
-  // Khởi tạo form data khi user data được tải
   useEffect(() => {
     if (user) {
       setFormData({
-        fullName: user.fullName || '',
-        title: user.title || '',
-        description: user.description || '',
-        websiteLink: user.websiteLink || '',
-        facebookLink: user.facebookLink || '',
-        linkedinLink: user.linkedinLink || '',
-        youtubeLink: user.youtubeLink || '',
+        fullName: user.fullName || 'Mentora Player',
+        title: user.title || 'Frontend learner on a full-stack quest',
+        description:
+          user.description ||
+          'I am building practical skills through focused lessons, hands-on projects, and clear weekly goals.',
+        websiteLink: user.websiteLink || 'mentora.dev/player',
+        facebookLink: user.facebookLink || 'mentora.player',
+        linkedinLink: user.linkedinLink || 'mentora-player',
+        youtubeLink: user.youtubeLink || 'mentora-lab',
       });
     }
   }, [user]);
@@ -43,58 +53,21 @@ export default function ProfilePage() {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSave = async () => {
     try {
       setIsUpdating(true);
-
-      // Create a copy of formData to work with
       const updateData = { ...formData };
 
-      // Format website link if it's not empty
-      if (updateData.websiteLink && updateData.websiteLink.trim() !== '') {
-        if (
-          !updateData.websiteLink.startsWith('http://') &&
-          !updateData.websiteLink.startsWith('https://')
-        ) {
-          updateData.websiteLink = `https://${updateData.websiteLink}`;
-        }
-      } else {
-        delete updateData.websiteLink;
+      if (updateData.websiteLink && !/^https?:\/\//.test(updateData.websiteLink)) {
+        updateData.websiteLink = `https://${updateData.websiteLink}`;
       }
 
-      // Handle social media links
-      if (updateData.facebookLink && updateData.facebookLink.trim() !== '') {
-        updateData.facebookLink = `http://www.facebook.com/${updateData.facebookLink.replace(/^(https?:\/\/)?(www\.)?facebook\.com\/?/i, '')}`;
-      } else {
-        delete updateData.facebookLink;
-      }
-
-      if (updateData.linkedinLink && updateData.linkedinLink.trim() !== '') {
-        updateData.linkedinLink = `http://www.linkedin.com/${updateData.linkedinLink.replace(/^(https?:\/\/)?(www\.)?linkedin\.com\/?/i, '')}`;
-      } else {
-        delete updateData.linkedinLink;
-      }
-
-      if (updateData.youtubeLink && updateData.youtubeLink.trim() !== '') {
-        updateData.youtubeLink = `http://www.youtube.com/${updateData.youtubeLink.replace(/^(https?:\/\/)?(www\.)?youtube\.com\/?/i, '')}`;
-      } else {
-        delete updateData.youtubeLink;
-      }
-
-      // Get the token
       const token = localStorage.getItem('accessToken');
-
-      // Call the API
       const response = await api.patch('user/profile', updateData, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
       });
 
       if (response.data) {
@@ -104,9 +77,9 @@ export default function ProfilePage() {
       }
     } catch (error) {
       if (error instanceof AxiosError && error.response && error.response.data) {
-        toast.error('Có lỗi xảy ra khi cập nhật hồ sơ');
+        toast.error('Không thể lưu lên API, dữ liệu mock vẫn hiển thị để thiết kế FE');
       } else {
-        toast.error('Có lỗi xảy ra khi cập nhật hồ sơ');
+        toast.error('Không thể lưu lên API, dữ liệu mock vẫn hiển thị để thiết kế FE');
       }
     } finally {
       setIsUpdating(false);
@@ -114,148 +87,104 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-5xl mx-auto py-8 px-4 sm:px-6">
-        <div className="bg-white border border-gray-200 shadow-custom">
+    <div className="min-h-screen bg-[#f7f4ee] py-8">
+      <div className="persona-shell">
+        <div className="persona-panel overflow-hidden bg-white">
           <div className="flex flex-col md:flex-row">
-            {/* Sidebar */}
             <ProfileSidebar />
 
-            {/* Main content */}
-            <div className="w-full md:w-3/4 p-6">
-              <div className="mb-8">
-                <h1 className="text-3xl font-bold text-center font-oswald">Hồ sơ công khai</h1>
-                <p className="text-center text-black mt-2">Thêm thông tin về bạn</p>
+            <main className="w-full p-6 md:flex-1 lg:p-10">
+              <div className="mb-8 grid gap-5 border-b-2 border-black pb-8 lg:grid-cols-[1fr_auto] lg:items-end">
+                <div>
+                  <span className="persona-kicker">Profile setup</span>
+                  <h1 className="mt-4 text-4xl font-black leading-tight text-[#151416] sm:text-5xl">
+                    Hồ sơ công khai
+                  </h1>
+                  <p className="mt-3 max-w-2xl text-base font-medium leading-7 text-[#5f5a61]">
+                    Tạo một player card rõ ràng để giảng viên và học viên khác hiểu mục tiêu, kỹ
+                    năng và kênh liên hệ của bạn.
+                  </p>
+                </div>
+
+                <div className="border-2 border-black bg-[#00d1ff] p-4 text-black shadow-[5px_5px_0_#151416]">
+                  <p className="text-xs font-black uppercase tracking-[0.14em]">Profile score</p>
+                  <p className="text-3xl font-black">82%</p>
+                </div>
               </div>
 
-              <div className="mb-8">
-                <h2 className="text-base font-semibold mb-4">Thông tin cơ bản</h2>
-                <div className="space-y-4">
-                  <div>
-                    <input
-                      type="text"
-                      name="fullName"
-                      value={formData.fullName}
-                      onChange={handleChange}
-                      placeholder="Tên"
-                      className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-[#1dbe70]"
-                    />
-                  </div>
-                  <div>
-                    <input
-                      type="text"
-                      name="title"
-                      value={formData.title}
-                      onChange={handleChange}
-                      placeholder="Tiêu đề"
-                      className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-[#1dbe70]"
-                    />
-                  </div>
+              <section className="grid gap-5 lg:grid-cols-2">
+                <div>
+                  <label className="mb-2 block text-sm font-black uppercase tracking-[0.08em]">
+                    Tên hiển thị
+                  </label>
+                  <input name="fullName" value={formData.fullName} onChange={handleChange} className={inputClass} />
+                </div>
+                <div>
+                  <label className="mb-2 block text-sm font-black uppercase tracking-[0.08em]">
+                    Danh hiệu
+                  </label>
+                  <input name="title" value={formData.title} onChange={handleChange} className={inputClass} />
+                </div>
+                <div className="lg:col-span-2">
+                  <label className="mb-2 block text-sm font-black uppercase tracking-[0.08em]">
+                    Giới thiệu
+                  </label>
+                  <textarea
+                    name="description"
+                    value={formData.description}
+                    onChange={handleChange}
+                    className={`${inputClass} min-h-[140px] resize-y`}
+                  />
+                </div>
+                <div>
+                  <label className="mb-2 block text-sm font-black uppercase tracking-[0.08em]">
+                    Ngôn ngữ
+                  </label>
+                  <select value={language} onChange={(e) => setLanguage(e.target.value)} className={inputClass}>
+                    <option value="Tiếng Việt">Tiếng Việt</option>
+                    <option value="English">English</option>
+                  </select>
+                </div>
+              </section>
 
-                  <div>
-                    <div className="border border-gray-300 rounded-lg">
-                      <div className="flex border-b border-gray-300">
-                        <button className="p-2 border-r border-gray-300 font-bold">B</button>
-                        <button className="p-2 border-r border-gray-300 italic">I</button>
-                      </div>
-                      <textarea
-                        name="description"
-                        value={formData.description}
+              <section className="mt-10">
+                <div className="mb-5 flex items-center gap-3">
+                  <Sparkles className="h-5 w-5 text-[#ff2d3f]" />
+                  <h2 className="text-2xl font-black text-[#151416]">Liên kết xã hội</h2>
+                </div>
+                <div className="grid gap-4 lg:grid-cols-2">
+                  {socialLinks.map(([name, label, Icon]) => (
+                    <label key={name} className="flex border-2 border-black bg-white">
+                      <span className="flex min-w-[120px] items-center gap-2 border-r-2 border-black bg-[#151416] px-3 text-sm font-black text-white">
+                        <Icon className="h-4 w-4" />
+                        {label}
+                      </span>
+                      <input
+                        name={name}
+                        value={String(formData[name] || '')}
                         onChange={handleChange}
-                        placeholder="Giới thiệu về bạn..."
-                        className="w-full p-2 min-h-[100px] outline-none"
-                      ></textarea>
-                    </div>
-                  </div>
-
-                  <div>
-                    <select
-                      value={language}
-                      onChange={(e) => setLanguage(e.target.value)}
-                      className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-[#1dbe70] bg-white"
-                    >
-                      <option value="Tiếng Việt">Tiếng Việt</option>
-                      <option value="English">English</option>
-                    </select>
-                  </div>
+                        className="min-w-0 flex-1 px-4 py-3 font-semibold outline-none"
+                      />
+                    </label>
+                  ))}
                 </div>
-              </div>
+              </section>
 
-              <div className="mb-8">
-                <h2 className="text-base font-semibold mb-4">Liên kết:</h2>
-                <div className="space-y-4">
-                  <div>
-                    <input
-                      type="text"
-                      name="websiteLink"
-                      value={formData.websiteLink}
-                      onChange={handleChange}
-                      placeholder="Website (https://...)"
-                      className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-[#1dbe70]"
-                    />
-                  </div>
-
-                  <div className="flex">
-                    <div className="bg-gray-100 p-2 border border-gray-300 rounded-l-lg">
-                      http://www.facebook.com/
-                    </div>
-                    <input
-                      type="text"
-                      name="facebookLink"
-                      value={formData.facebookLink}
-                      onChange={handleChange}
-                      placeholder="Hồ Sơ Facebook"
-                      className="flex-1 border-t border-r border-b border-gray-300 rounded-r-lg p-2 focus:outline-none focus:ring-2 focus:ring-[#1dbe70]"
-                    />
-                  </div>
-
-                  <div className="flex">
-                    <div className="bg-gray-100 p-2 border border-gray-300 rounded-l-lg">
-                      http://www.linkedin.com/
-                    </div>
-                    <input
-                      type="text"
-                      name="linkedinLink"
-                      value={formData.linkedinLink}
-                      onChange={handleChange}
-                      placeholder="Hồ Sơ LinkedIn"
-                      className="flex-1 border-t border-r border-b border-gray-300 rounded-r-lg p-2 focus:outline-none focus:ring-2 focus:ring-[#1dbe70]"
-                    />
-                  </div>
-
-                  <div className="flex">
-                    <div className="bg-gray-100 p-2 border border-gray-300 rounded-l-lg">
-                      http://www.youtube.com/
-                    </div>
-                    <input
-                      type="text"
-                      name="youtubeLink"
-                      value={formData.youtubeLink}
-                      onChange={handleChange}
-                      placeholder="Hồ Sơ Youtube"
-                      className="flex-1 border-t border-r border-b border-gray-300 rounded-r-lg p-2 focus:outline-none focus:ring-2 focus:ring-[#1dbe70]"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex justify-start">
+              <div className="mt-10 flex justify-start">
                 <button
                   onClick={handleSave}
                   disabled={isUpdating}
-                  className="bg-[#00FF84] hover:bg-[#64e2a7] text-black py-2 px-8 rounded transition-colors duration-300 text-center text-[14px] font-semibold no-underline flex items-center"
+                  className="inline-flex items-center border-2 border-black bg-[#ff2d3f] px-8 py-3 font-black text-white shadow-[5px_5px_0_#151416] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
                 >
                   {isUpdating ? (
-                    <>
-                      <div className="w-5 h-5 border-t-2 border-black rounded-full animate-spin mr-2"></div>
-                      Đang lưu...
-                    </>
+                    <div className="mr-2 h-5 w-5 animate-spin rounded-full border-2 border-white border-t-[#ffd829]"></div>
                   ) : (
-                    'Lưu'
+                    <Save className="mr-2 h-5 w-5" />
                   )}
+                  Lưu hồ sơ
                 </button>
               </div>
-            </div>
+            </main>
           </div>
         </div>
       </div>

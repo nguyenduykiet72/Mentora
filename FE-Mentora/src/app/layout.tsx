@@ -26,7 +26,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning={true}>
-      <body className="font-robotoCondensed" suppressHydrationWarning={true}>
+      <body className="font-persona" suppressHydrationWarning={true}>
         <AuthProvider>
           <SearchProvider>
             {isDifferentLayout ? children : <Layout>{children}</Layout>}

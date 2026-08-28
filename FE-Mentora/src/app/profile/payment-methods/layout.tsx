@@ -19,7 +19,7 @@ export default function PaymentMethodsLayout({ children }: { children: React.Rea
   if (isLoading) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <div className="w-8 h-8 border-t-2 border-[#1dbe70] rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-t-2 border-[#ff2d3f] rounded-full animate-spin"></div>
       </div>
     );
   }

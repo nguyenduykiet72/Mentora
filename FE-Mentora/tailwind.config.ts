@@ -20,6 +20,7 @@ export default {
       fontFamily: {
         oswald: ['Oswald', 'sans-serif'],
         robotoCondensed: ['Roboto Condensed', 'sans-serif'],
+        persona: ['Space Grotesk', 'Roboto Condensed', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

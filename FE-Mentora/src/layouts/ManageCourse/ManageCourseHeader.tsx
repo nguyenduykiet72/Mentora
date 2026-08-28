@@ -101,7 +101,7 @@ const ManageCourseHeader = ({
 
     switch (currentStatus) {
       case 'APPROVED':
-        return 'bg-green-100 text-green-800';
+        return 'bg-[#fff7c7] text-[#151416]';
       case 'PENDING':
         return 'bg-yellow-100 text-yellow-800';
       case 'REJECTED':

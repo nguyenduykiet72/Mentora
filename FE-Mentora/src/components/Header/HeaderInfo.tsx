@@ -38,32 +38,34 @@ const HeaderInfo = () => {
 
   if (isLoading) {
     return (
-      <div className="flex items-center gap-3 py-2">
-        <div className="w-12 h-12 rounded-full bg-gray-200 animate-pulse"></div>
+      <div className="persona-panel flex items-center gap-3 p-4">
+        <div className="h-12 w-12 animate-pulse rounded-full bg-gray-200"></div>
         <div>
-          <div className="h-5 w-40 bg-gray-200 rounded animate-pulse mb-2"></div>
-          <div className="h-4 w-32 bg-gray-200 rounded animate-pulse"></div>
+          <div className="mb-2 h-5 w-40 animate-pulse rounded bg-gray-200"></div>
+          <div className="h-4 w-32 animate-pulse rounded bg-gray-200"></div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex items-center gap-3 py-2">
-      <div className="relative rounded-full w-[64px] h-[64px]">
+    <div className="persona-panel flex items-center gap-4 bg-white p-4">
+      <div className="relative h-[64px] w-[64px] rounded-full border-2 border-black bg-[#ffd829] p-1">
         <Image
           src={user.avatar || '/avatar.png'}
           alt="Profile"
           width={48}
           height={48}
-          className=" object-cover rounded-full w-full h-full "
+          className="h-full w-full rounded-full object-cover"
         />
       </div>
       <div>
-        <h3 className="font-medium text-2xl text-gray-800">Chào mừng {user.fullName} trở lại!</h3>
+        <h3 className="text-2xl font-black text-[#151416]">
+          Chào mừng {user.fullName} trở lại!
+        </h3>
         <Link
           href="/profile/interests"
-          className="text-md text-[#2cbb78] hover:text-[#54c78f] transition-colors"
+          className="text-md font-bold text-[#ff2d3f] transition-colors hover:text-[#d91f30]"
         >
           Thêm nghề nghiệp và sở thích
         </Link>

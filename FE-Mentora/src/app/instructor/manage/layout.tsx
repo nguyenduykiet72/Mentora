@@ -41,11 +41,11 @@ export default function InstructorCoursesLayout({ children }: { children: React.
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex">
+    <div className="flex min-h-screen bg-[#f7f4ee]">
       {/* Overlay để đóng menu khi click bên ngoài trên mobile */}
       {isMobile && isMobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 md:hidden z-20"
+          className="fixed inset-0 z-20 bg-black/50 md:hidden"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
@@ -54,14 +54,14 @@ export default function InstructorCoursesLayout({ children }: { children: React.
       <aside
         className={`${
           isMobile ? (isMobileMenuOpen ? 'block' : 'hidden') : 'block'
-        } md:block fixed h-screen w-64 z-30 bg-[#1E1E1E]`}
+        } fixed z-30 h-screen w-64 bg-[#151416] md:block`}
       >
         <InstructorCoursesSidebar currentTab={getCurrentTab()} />
       </aside>
 
       {/* Main content container */}
-      <main className="flex-1 w-full md:ml-64">
-        <div className="h-full bg-white p-6">{children}</div>
+      <main className="w-full flex-1 md:ml-64">
+        <div className="min-h-screen bg-[#f7f4ee] p-4 sm:p-6">{children}</div>
       </main>
 
       <Toaster position="top-right" />

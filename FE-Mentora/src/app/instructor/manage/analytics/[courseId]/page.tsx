@@ -204,7 +204,7 @@ export default function CourseAnalyticsDetail() {
                 <p
                   className={`text-xl font-semibold ${
                     course.approved === 'APPROVED'
-                      ? 'text-green-600'
+                      ? 'text-[#00a7cc]'
                       : course.approved === 'PENDING'
                         ? 'text-yellow-600'
                         : 'text-purple-600'
@@ -230,7 +230,7 @@ export default function CourseAnalyticsDetail() {
               <input
                 type="text"
                 placeholder="Tìm kiếm học viên"
-                className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2cbb78]"
+                className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff2d3f]"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -248,7 +248,7 @@ export default function CourseAnalyticsDetail() {
           </div>
           <div className="w-full sm:w-40">
             <select
-              className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2cbb78]"
+              className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff2d3f]"
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value)}
             >
@@ -315,7 +315,7 @@ export default function CourseAnalyticsDetail() {
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-[#fff7c7] text-[#151416]">
                       Đã đăng ký
                     </span>
                   </td>

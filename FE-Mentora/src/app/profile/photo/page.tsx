@@ -178,7 +178,7 @@ export default function ProfilePhotoPage() {
               <div>
                 <button
                   onClick={handleSave}
-                  className="bg-[#00FF84] hover:bg-[#00FF84]/80 text-black py-2 px-6 rounded transition-colors duration-300 flex items-center"
+                  className="bg-[#ffd829] hover:bg-[#ffd829]/80 text-black py-2 px-6 rounded transition-colors duration-300 flex items-center"
                   disabled={isUploading || !selectedFile}
                 >
                   {isUploading ? (

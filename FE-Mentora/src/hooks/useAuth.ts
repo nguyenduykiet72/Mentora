@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { ensureAuthBypassSession } from '@/utils/auth-bypass';
 
 interface User {
   userId: string;
@@ -14,7 +15,8 @@ export function useAuth() {
 
   useEffect(() => {
     // Lấy token từ localStorage khi component mount
-    const storedToken = localStorage.getItem('accessToken');
+    const bypassSession = ensureAuthBypassSession();
+    const storedToken = bypassSession?.token || localStorage.getItem('accessToken');
 
     if (storedToken) {
       setToken(storedToken);

@@ -1,5 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto+Condensed:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto+Condensed:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --background: #f7f4ee;
+  --foreground: #151416;
+  --persona-ink: #151416;
+  --persona-red: #ff2d3f;
+  --persona-yellow: #ffd829;
+  --persona-cyan: #00d1ff;
+}
+
+body {
+  background:
+    linear-gradient(135deg, rgba(255, 216, 41, 0.2) 0 18%, transparent 18% 100%),
+    linear-gradient(165deg, transparent 0 74%, rgba(255, 45, 63, 0.14) 74% 100%),
+    var(--background);
+  color: var(--foreground);
+  font-family: 'Space Grotesk', 'Roboto Condensed', Arial, sans-serif;
+}
+
+::selection {
+  background: var(--persona-yellow);
+  color: var(--persona-ink);
+}
+
+@layer components {
+  .persona-shell {
+    @apply max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .persona-panel {
+    @apply border-2 border-black bg-white shadow-[8px_8px_0_#151416];
+  }
+
+  .persona-kicker {
+    @apply inline-flex items-center border-2 border-black bg-[#ffd829] px-3 py-1 text-xs font-black uppercase tracking-[0.12em] text-black shadow-[4px_4px_0_#151416];
+  }
+}

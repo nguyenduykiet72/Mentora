@@ -1,39 +1,18 @@
 'use client';
-import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import { ArrowLeft, BarChart3, LayoutDashboard } from 'lucide-react';
 
 interface InstructorCoursesSidebarProps {
   currentTab?: string;
 }
 
 const InstructorCoursesSidebar = ({ currentTab = 'dashboard' }: InstructorCoursesSidebarProps) => {
-  const router = useRouter();
-  const pathname = usePathname() || '';
-  const courseId = pathname.split('/')[3] || '';
-
   const sidebarItems = [
     {
       id: 'dashboard',
       title: 'Khóa học',
-      icon: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <rect x="3" y="3" width="7" height="9" />
-          <rect x="14" y="3" width="7" height="5" />
-          <rect x="14" y="12" width="7" height="9" />
-          <rect x="3" y="16" width="7" height="5" />
-        </svg>
-      ),
+      icon: <LayoutDashboard className="h-5 w-5" />,
       path: `/instructor/manage/courses`,
     },
     // {
@@ -107,23 +86,7 @@ const InstructorCoursesSidebar = ({ currentTab = 'dashboard' }: InstructorCourse
     {
       id: 'analytics',
       title: 'Thống kê',
-      icon: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <line x1="18" y1="20" x2="18" y2="10" />
-          <line x1="12" y1="20" x2="12" y2="4" />
-          <line x1="6" y1="20" x2="6" y2="14" />
-        </svg>
-      ),
+      icon: <BarChart3 className="h-5 w-5" />,
       path: `/instructor/manage/analytics`,
     },
     // {
@@ -150,8 +113,8 @@ const InstructorCoursesSidebar = ({ currentTab = 'dashboard' }: InstructorCourse
   ];
 
   return (
-    <aside className="w-full md:w-64 h-full bg-[#1c1d1f] text-white overflow-y-auto border-r border-gray-700">
-      <div className="p-4 border-b border-gray-700">
+    <aside className="relative h-full w-full overflow-y-auto border-r-2 border-black bg-[#151416] text-white md:w-64">
+      <div className="border-b-2 border-white/20 p-5">
         <Link href="/" className="flex items-center">
           <Image
             src="/mentora-footer.svg"
@@ -162,10 +125,13 @@ const InstructorCoursesSidebar = ({ currentTab = 'dashboard' }: InstructorCourse
             className="cursor-pointer"
           />
         </Link>
+        <p className="mt-4 text-xs font-black uppercase tracking-[0.16em] text-[#ffd829]">
+          Instructor console
+        </p>
       </div>
 
-      <nav className="mt-2">
-        <ul className="space-y-1">
+      <nav className="mt-4 px-3">
+        <ul className="space-y-2">
           {sidebarItems.map((item) => {
             const isActive = currentTab === item.id;
 
@@ -173,15 +139,13 @@ const InstructorCoursesSidebar = ({ currentTab = 'dashboard' }: InstructorCourse
               <li key={item.id}>
                 <Link
                   href={item.path}
-                  className={`flex items-center px-4 py-3 text-sm ${
+                  className={`flex items-center border-2 px-4 py-3 text-sm font-black transition-all ${
                     isActive
-                      ? 'bg-[#3e4143] border-l-4 border-['
-                      : 'hover:bg-[#3e4143] border-l-4 border-transparent'
+                      ? 'border-black bg-[#ffd829] text-black shadow-[4px_4px_0_#ff2d3f]'
+                      : 'border-white/15 text-white/72 hover:border-white hover:text-white'
                   }`}
                 >
-                  <span className={`mr-3 ${isActive ? 'text-[#2cbb78]' : 'text-gray-400'}`}>
-                    {item.icon}
-                  </span>
+                  <span className="mr-3">{item.icon}</span>
                   <span>{item.title}</span>
                 </Link>
               </li>
@@ -190,26 +154,12 @@ const InstructorCoursesSidebar = ({ currentTab = 'dashboard' }: InstructorCourse
         </ul>
       </nav>
 
-      <div className="absolute bottom-0 w-full border-t border-gray-700">
+      <div className="absolute bottom-0 w-full border-t-2 border-white/20 p-3">
         <Link
-          href="/instructor/course"
-          className="flex items-center px-4 py-3 text-sm hover:bg-[#3e4143]"
+          href="/"
+          className="flex items-center border-2 border-white/15 px-4 py-3 text-sm font-black text-white/72 hover:border-white hover:text-white"
         >
-          <span className="mr-3 text-gray-400">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-          </span>
+          <ArrowLeft className="mr-3 h-5 w-5" />
           <span>Quay lại danh sách khóa học</span>
         </Link>
       </div>

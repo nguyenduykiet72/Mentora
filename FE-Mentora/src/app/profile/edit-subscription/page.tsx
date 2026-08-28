@@ -154,7 +154,7 @@ export default function EditSubscriptionPage() {
                                 </div>
                                 <div className="w-full bg-gray-200 rounded-full h-2.5">
                                   <div
-                                    className="bg-[#1dbe70] h-2.5 rounded-full"
+                                    className="bg-[#ff2d3f] h-2.5 rounded-full"
                                     style={{ width: `${subscription.progress}%` }}
                                   ></div>
                                 </div>
@@ -176,7 +176,7 @@ export default function EditSubscriptionPage() {
                             <div className="flex flex-wrap gap-2 mt-4">
                               <Link
                                 href={`/learn/course/${subscription.id}`}
-                                className="px-4 py-2 bg-[#00FF84] hover:bg-[#00FF84]/80 text-black rounded text-sm font-medium transition-colors"
+                                className="px-4 py-2 bg-[#ffd829] hover:bg-[#ffd829]/80 text-black rounded text-sm font-medium transition-colors"
                               >
                                 Tiếp tục học
                               </Link>
@@ -217,7 +217,7 @@ export default function EditSubscriptionPage() {
                     <p className="text-gray-500 mb-4">Bạn chưa đăng ký khóa học nào.</p>
                     <Link
                       href="/courses"
-                      className="inline-block px-6 py-2 bg-[#00FF84] hover:bg-[#00FF84]/80 text-black rounded-lg transition-colors duration-300 font-medium"
+                      className="inline-block px-6 py-2 bg-[#ffd829] hover:bg-[#ffd829]/80 text-black rounded-lg transition-colors duration-300 font-medium"
                     >
                       Khám phá khóa học
                     </Link>
@@ -239,7 +239,7 @@ export default function EditSubscriptionPage() {
                   <li>Sau khi hết hạn, bạn cần gia hạn để tiếp tục truy cập khóa học.</li>
                   <li>
                     Liên hệ{' '}
-                    <a href="mailto:support@mentora.com" className="text-[#1dbe70] hover:underline">
+                    <a href="mailto:support@mentora.com" className="text-[#ff2d3f] hover:underline">
                       support@mentora.com
                     </a>{' '}
                     nếu bạn cần hỗ trợ thêm.

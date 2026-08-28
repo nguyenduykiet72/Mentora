@@ -467,7 +467,7 @@ export default function QuizPage() {
               {question.answers?.map((answer) => (
                 <div
                   key={answer.answerId}
-                  className={`p-2 rounded ${answer.isCorrect ? 'bg-green-100' : 'bg-gray-100'}`}
+                  className={`p-2 rounded ${answer.isCorrect ? 'bg-[#fff7c7]' : 'bg-gray-100'}`}
                 >
                   {answer.answerText}
                 </div>

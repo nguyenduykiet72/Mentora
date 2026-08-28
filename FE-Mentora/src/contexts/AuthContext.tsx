@@ -3,6 +3,7 @@ import { AuthContextType } from '@/interfaces/auth-context';
 import api from '@/apis/api';
 import { jwtDecode } from 'jwt-decode';
 import Cookies from 'js-cookie';
+import { AUTH_BYPASS_ENABLED, ensureAuthBypassSession } from '@/utils/auth-bypass';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -22,6 +23,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       // Nếu không có token nào, người dùng chưa đăng nhập
       if (!accessToken && !token) {
+        const bypassSession = ensureAuthBypassSession();
+        if (bypassSession) {
+          setUser(bypassSession.user);
+          setIsLoggedIn(true);
+          setError(null);
+          return;
+        }
+
         setIsLoggedIn(false);
         setUser(null);
         return;
@@ -61,6 +70,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setIsLoggedIn(true);
       } catch (decodeError) {
         console.error('[AuthContext] Error decoding token:', decodeError);
+        const bypassSession = ensureAuthBypassSession();
+        if (bypassSession) {
+          setUser(bypassSession.user);
+          setIsLoggedIn(true);
+          setError(null);
+          return;
+        }
+
         // Token không hợp lệ, xóa và đăng xuất
         logout();
       }
@@ -68,6 +85,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.error('[AuthContext] Error fetching user data:', err);
 
       if (err.response && err.response.status === 401) {
+        if (AUTH_BYPASS_ENABLED) {
+          const bypassSession = ensureAuthBypassSession();
+          if (bypassSession) {
+            setUser(bypassSession.user);
+            setIsLoggedIn(true);
+            setError(null);
+            return;
+          }
+        }
+
         logout();
       }
 

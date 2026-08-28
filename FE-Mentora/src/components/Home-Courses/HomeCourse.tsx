@@ -257,8 +257,19 @@ const HomeCourse = () => {
 
   return (
     <div className="mt-5" suppressHydrationWarning>
-      <h1 className="text-3xl font-bold">Nên học gì tiếp theo</h1>
-      <h2 className="text-2xl mt-2 font-medium mb-5">Đề xuất cho bạn</h2>
+      <div className="mb-8 flex flex-col gap-3 border-b-2 border-black pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span className="persona-kicker">Next mission</span>
+          <h1 className="mt-4 text-4xl font-black leading-tight text-[#151416] sm:text-5xl">
+            Nên học gì tiếp theo
+          </h1>
+        </div>
+        <p className="max-w-md text-base font-medium text-[#595c73]">
+          Các lộ trình học nổi bật được gom lại để bạn chọn nhanh và tiếp tục tiến độ.
+        </p>
+      </div>
+
+      <h2 className="mb-5 text-2xl font-black text-[#151416]">Đề xuất cho bạn</h2>
       {/* Course list 1 */}
       <CourseList
         courses={homepageData.recommendedCourses}
@@ -270,8 +281,8 @@ const HomeCourse = () => {
       {/* Lịch sử tìm kiếm */}
       {searchHistory && searchResults.length > 0 && (
         <>
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-8 sm:mt-16 gap-4 sm:gap-0">
-            <h2 className="text-xl sm:text-2xl font-bold mb-5">
+          <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:mt-16 sm:flex-row sm:items-center sm:gap-0">
+            <h2 className="mb-5 text-xl font-black sm:text-2xl">
               Vì bạn đã tìm kiếm "{searchHistory}"
             </h2>
           </div>
@@ -286,8 +297,8 @@ const HomeCourse = () => {
       )}
 
       {/* Course list 2 */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-8 sm:mt-16 gap-4 sm:gap-0">
-        <h2 className="text-xl sm:text-2xl font-bold mb-5">Học nhiều trong ngày</h2>
+      <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:mt-16 sm:flex-row sm:items-center sm:gap-0">
+        <h2 className="mb-5 text-xl font-black sm:text-2xl">Học nhiều trong ngày</h2>
       </div>
 
       <CourseList
@@ -298,8 +309,8 @@ const HomeCourse = () => {
       />
 
       {/* Course list 3 */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-8 sm:mt-16 gap-4 sm:gap-0">
-        <h2 className="text-xl sm:text-2xl font-bold mb-5">Top bán chạy</h2>
+      <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:mt-16 sm:flex-row sm:items-center sm:gap-0">
+        <h2 className="mb-5 text-xl font-black sm:text-2xl">Top bán chạy</h2>
       </div>
 
       <CourseList
@@ -310,8 +321,8 @@ const HomeCourse = () => {
       />
 
       {/* Course list 4 */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-8 sm:mt-16 gap-4 sm:gap-0">
-        <h2 className="text-xl sm:text-2xl font-bold mb-5">Các khóa học mới xuất bản</h2>
+      <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:mt-16 sm:flex-row sm:items-center sm:gap-0">
+        <h2 className="mb-5 text-xl font-black sm:text-2xl">Các khóa học mới xuất bản</h2>
       </div>
 
       <CourseList
@@ -322,14 +333,14 @@ const HomeCourse = () => {
       />
 
       {/* Topics */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-8 sm:mt-16 gap-4 sm:gap-0">
-        <h2 className="text-xl sm:text-2xl font-bold mb-5">Topic đề xuất cho bạn</h2>
+      <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:mt-16 sm:flex-row sm:items-center sm:gap-0">
+        <h2 className="mb-5 text-xl font-black sm:text-2xl">Topic đề xuất cho bạn</h2>
       </div>
 
       <TopicList topics={topics} isLoading={isLoading} />
 
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-8 sm:mt-16 gap-4 sm:gap-0">
-        <h2 className="text-xl sm:text-2xl font-bold mb-5">Tất cả khóa học</h2>
+      <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:mt-16 sm:flex-row sm:items-center sm:gap-0">
+        <h2 className="mb-5 text-xl font-black sm:text-2xl">Tất cả khóa học</h2>
       </div>
 
       <CourseList
@@ -341,7 +352,7 @@ const HomeCourse = () => {
 
       {isLoadingMore && allCourses.length > 0 && (
         <div className="flex justify-center my-8" suppressHydrationWarning>
-          <div className="w-10 h-10 border-t-4 border-blue-500 rounded-full animate-spin"></div>
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-black border-t-[#ff2d3f]"></div>
         </div>
       )}
 
@@ -349,7 +360,7 @@ const HomeCourse = () => {
       <div className="flex justify-center mt-10 mb-8" suppressHydrationWarning>
         <button
           onClick={toggleExpand}
-          className="text-black font-medium py-2 px-6 rounded-full transition-all duration-300 flex items-center gap-2 border border-gray-300 hover:bg-gray-100"
+          className="flex items-center gap-2 border-2 border-black bg-white px-6 py-3 font-black text-black shadow-[5px_5px_0_#151416] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffd829]"
         >
           {isExpanded ? (
             <>

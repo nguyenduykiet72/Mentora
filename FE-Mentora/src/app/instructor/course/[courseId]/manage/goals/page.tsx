@@ -230,7 +230,7 @@ export default function GoalsPage() {
 
       {successMessage && (
         <div className="fixed top-16 left-0 right-0 z-50 mx-auto max-w-4xl px-4">
-          <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded shadow-md relative">
+          <div className="bg-[#fff7c7] border border-[#ffd829] text-[#ff2d3f] px-4 py-3 rounded shadow-md relative">
             <span className="block sm:inline">{successMessage}</span>
             <button
               className="absolute top-0 bottom-0 right-0 px-4 py-3"

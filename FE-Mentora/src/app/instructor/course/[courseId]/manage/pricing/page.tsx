@@ -117,7 +117,7 @@ export default function CoursePricingPage() {
       )}
 
       {success && (
-        <Alert variant="success" className="mb-6 border-green-500 text-green-700 bg-green-50">
+        <Alert variant="success" className="mb-6 border-[#ff2d3f] text-[#ff2d3f] bg-[#fff7c7]">
           <CheckCircle className="h-4 w-4" />
           <AlertTitle>Thành công</AlertTitle>
           <AlertDescription>{success}</AlertDescription>

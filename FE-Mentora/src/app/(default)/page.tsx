@@ -6,13 +6,13 @@ import TrendingNow from '@/components/Home-Courses/TrendingNow';
 
 export default function Home() {
   return (
-    <div>
-      <div className="p-1">
-        <div className="w-[1340px] mx-auto mt-8">
+    <div className="overflow-hidden">
+      <div className="relative">
+        <div className="persona-shell mt-6">
           <HeaderInfo />
         </div>
         <Banner />
-        <div className="w-[1340px] mx-auto mt-8">
+        <div className="persona-shell mt-10">
           <HomeCourse />
         </div>
       </div>

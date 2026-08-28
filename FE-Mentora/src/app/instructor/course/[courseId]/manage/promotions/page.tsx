@@ -154,16 +154,16 @@ const PromotionsPage = () => {
       {/* Applied Voucher Information */}
       {appliedVoucher && (
         <div
-          className="bg-green-50 border border-green-200 rounded-lg p-6 mb-6"
+          className="bg-[#fff7c7] border border-[#ffd829] rounded-lg p-6 mb-6"
           suppressHydrationWarning
         >
-          <h3 className="text-lg font-semibold text-green-800 mb-3">
+          <h3 className="text-lg font-semibold text-[#151416] mb-3">
             ✅ Mã Giảm Giá Đã Được Áp Dụng
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <p className="text-sm text-gray-600">Mã voucher:</p>
-              <p className="font-semibold text-green-700">{appliedVoucher.voucher.code}</p>
+              <p className="font-semibold text-[#ff2d3f]">{appliedVoucher.voucher.code}</p>
             </div>
             <div>
               <p className="text-sm text-gray-600">Loại giảm giá:</p>
@@ -191,7 +191,7 @@ const PromotionsPage = () => {
                 </div>
                 <div>
                   <p className="text-gray-600">Giá cuối:</p>
-                  <p className="font-semibold text-green-600">
+                  <p className="font-semibold text-[#00a7cc]">
                     {course.finalPrice.toLocaleString('vi-VN')}₫
                   </p>
                 </div>

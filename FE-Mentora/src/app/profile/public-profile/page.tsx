@@ -19,7 +19,7 @@ export default function PublicProfilePage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="w-12 h-12 border-t-4 border-[#1dbe70] border-solid rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-t-4 border-[#ff2d3f] border-solid rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -185,7 +185,7 @@ export default function PublicProfilePage() {
                   <p className="text-sm text-gray-600">
                     <span className="font-semibold">Lưu ý:</span> Đây là xem trước của hồ sơ công
                     khai của bạn. Bạn có thể quản lý thông tin hiển thị công khai trong phần{' '}
-                    <Link href="/profile/edit-privacy" className="text-[#1dbe70] hover:underline">
+                    <Link href="/profile/edit-privacy" className="text-[#ff2d3f] hover:underline">
                       Quyền riêng tư
                     </Link>
                     .
@@ -207,7 +207,7 @@ export default function PublicProfilePage() {
                     navigator.clipboard.writeText(shareUrl);
                     alert('Đã sao chép liên kết hồ sơ!');
                   }}
-                  className="bg-[#00FF84] hover:bg-[#00FF84]/80 text-black py-2 px-6 rounded transition-colors duration-300"
+                  className="bg-[#ffd829] hover:bg-[#ffd829]/80 text-black py-2 px-6 rounded transition-colors duration-300"
                 >
                   Sao chép liên kết chia sẻ
                 </button>

@@ -104,7 +104,7 @@ export default function EditPaymentMethodPage() {
                   <h2 className="text-lg font-semibold">Phương thức đã lưu</h2>
                   <button
                     onClick={handleAddPayPal}
-                    className="px-4 py-2 bg-[#00FF84] hover:bg-[#00FF84]/80 text-black rounded text-sm font-medium transition-colors"
+                    className="px-4 py-2 bg-[#ffd829] hover:bg-[#ffd829]/80 text-black rounded text-sm font-medium transition-colors"
                   >
                     + Thêm phương thức
                   </button>
@@ -189,7 +189,7 @@ export default function EditPaymentMethodPage() {
                     </p>
                     <button
                       onClick={handleAddPayPal}
-                      className="inline-block px-6 py-2 bg-[#00FF84] hover:bg-[#00FF84]/80 text-black rounded-lg transition-colors duration-300 font-medium"
+                      className="inline-block px-6 py-2 bg-[#ffd829] hover:bg-[#ffd829]/80 text-black rounded-lg transition-colors duration-300 font-medium"
                     >
                       Thêm phương thức thanh toán
                     </button>
@@ -251,7 +251,7 @@ export default function EditPaymentMethodPage() {
                   <li>Bạn có thể thay đổi hoặc xóa phương thức thanh toán bất kỳ lúc nào</li>
                   <li>
                     Liên hệ{' '}
-                    <a href="mailto:support@mentora.com" className="text-[#1dbe70] hover:underline">
+                    <a href="mailto:support@mentora.com" className="text-[#ff2d3f] hover:underline">
                       support@mentora.com
                     </a>{' '}
                     nếu bạn có bất kỳ câu hỏi nào về thanh toán
@@ -305,14 +305,14 @@ export default function EditPaymentMethodPage() {
                 id="paypal-email"
                 value={newPayPalEmail}
                 onChange={(e) => setNewPayPalEmail(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg p-2 mb-4 focus:outline-none focus:ring-2 focus:ring-[#1dbe70]"
+                className="w-full border border-gray-300 rounded-lg p-2 mb-4 focus:outline-none focus:ring-2 focus:ring-[#ff2d3f]"
                 placeholder="your.email@example.com"
                 required
               />
 
               <p className="text-sm text-gray-600 mb-4">
                 Bằng cách thêm tài khoản PayPal, bạn đồng ý với
-                <a href="#" className="text-[#1dbe70] hover:underline ml-1">
+                <a href="#" className="text-[#ff2d3f] hover:underline ml-1">
                   Điều khoản dịch vụ
                 </a>{' '}
                 của chúng tôi.
@@ -329,7 +329,7 @@ export default function EditPaymentMethodPage() {
               <button
                 onClick={handleSavePayPal}
                 disabled={isSubmitting}
-                className="px-4 py-2 bg-[#00FF84] hover:bg-[#00FF84]/80 text-black rounded-lg transition-colors flex items-center"
+                className="px-4 py-2 bg-[#ffd829] hover:bg-[#ffd829]/80 text-black rounded-lg transition-colors flex items-center"
               >
                 {isSubmitting ? (
                   <>

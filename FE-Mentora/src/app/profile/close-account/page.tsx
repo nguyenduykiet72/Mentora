@@ -35,7 +35,7 @@ export default function CloseAccountPage() {
                   </p>
 
                   <div className="flex justify-start mt-6">
-                    <button className="bg-[#00FF84] hover:bg-[#00FF84]/80 text-black py-2 px-4 rounded-lg shadow-custom transition-colors duration-300 w-[157px] text-sm font-semibold">
+                    <button className="bg-[#ffd829] hover:bg-[#ffd829]/80 text-black py-2 px-4 rounded-lg shadow-custom transition-colors duration-300 w-[157px] text-sm font-semibold">
                       Đóng tài khoản
                     </button>
                   </div>

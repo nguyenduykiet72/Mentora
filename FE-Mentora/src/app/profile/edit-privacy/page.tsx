@@ -35,7 +35,7 @@ export default function PrivacySettingsPage() {
                           type="checkbox"
                           checked={showProfile}
                           onChange={() => setShowProfile(!showProfile)}
-                          className="h-4 w-4 text-[#1dbe70] border-gray-300 focus:ring-[#1dbe70]"
+                          className="h-4 w-4 text-[#ff2d3f] border-gray-300 focus:ring-[#ff2d3f]"
                         />
                       </div>
                       <div className="ml-3 text-sm">
@@ -52,7 +52,7 @@ export default function PrivacySettingsPage() {
                           type="checkbox"
                           checked={showCourses}
                           onChange={() => setShowCourses(!showCourses)}
-                          className="h-4 w-4 text-[#1dbe70] border-gray-300 focus:ring-[#1dbe70]"
+                          className="h-4 w-4 text-[#ff2d3f] border-gray-300 focus:ring-[#ff2d3f]"
                         />
                       </div>
                       <div className="ml-3 text-sm">
@@ -64,7 +64,7 @@ export default function PrivacySettingsPage() {
                   </div>
 
                   <div className="mt-6 flex justify-start">
-                    <button className="bg-[#00FF84] hover:bg-[#00FF84]/80 text-black py-2 px-6 rounded-lg shadow-custom transition-colors duration-300 text-sm font-medium w-24">
+                    <button className="bg-[#ffd829] hover:bg-[#ffd829]/80 text-black py-2 px-6 rounded-lg shadow-custom transition-colors duration-300 text-sm font-medium w-24">
                       Lưu
                     </button>
                   </div>

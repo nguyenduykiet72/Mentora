@@ -39,7 +39,7 @@ export default function NotificationSettingsPage() {
                       checked={serviceUpdates}
                       onChange={() => setServiceUpdates(!serviceUpdates)}
                     />
-                    <div className="relative w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#00FF84]"></div>
+                    <div className="relative w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#ffd829]"></div>
                   </label>
                 </div>
 
@@ -50,7 +50,7 @@ export default function NotificationSettingsPage() {
                       id="productUpdates"
                       checked={productUpdates}
                       onChange={() => setProductUpdates(!productUpdates)}
-                      className="h-4 w-4 text-[#1dbe70] border-gray-300 focus:ring-[#1dbe70]"
+                      className="h-4 w-4 text-[#ff2d3f] border-gray-300 focus:ring-[#ff2d3f]"
                     />
                     <label htmlFor="productUpdates" className="ml-2 text-sm text-black">
                       Ra mắt sản phẩm và thông báo
@@ -63,7 +63,7 @@ export default function NotificationSettingsPage() {
                       id="promotions"
                       checked={promotions}
                       onChange={() => setPromotions(!promotions)}
-                      className="h-4 w-4 text-[#1dbe70] border-gray-300 focus:ring-[#1dbe70]"
+                      className="h-4 w-4 text-[#ff2d3f] border-gray-300 focus:ring-[#ff2d3f]"
                     />
                     <label htmlFor="promotions" className="ml-2 text-sm text-black">
                       Cung cấp và khuyến mãi
@@ -84,7 +84,7 @@ export default function NotificationSettingsPage() {
                         checked={learningEnabled}
                         onChange={() => setLearningEnabled(!learningEnabled)}
                       />
-                      <div className="relative w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#00FF84]"></div>
+                      <div className="relative w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#ffd829]"></div>
                     </label>
                   </div>
 
@@ -95,7 +95,7 @@ export default function NotificationSettingsPage() {
                         id="learningStats"
                         checked={learningStats}
                         onChange={() => setLearningStats(!learningStats)}
-                        className="h-4 w-4 text-[#1dbe70] border-gray-300 focus:ring-[#1dbe70]"
+                        className="h-4 w-4 text-[#ff2d3f] border-gray-300 focus:ring-[#ff2d3f]"
                       />
                       <label htmlFor="learningStats" className="ml-2 text-sm text-black">
                         Thông kê học tập
@@ -108,7 +108,7 @@ export default function NotificationSettingsPage() {
                         id="inspiration"
                         checked={inspiration}
                         onChange={() => setInspiration(!inspiration)}
-                        className="h-4 w-4 text-[#1dbe70] border-gray-300 focus:ring-[#1dbe70]"
+                        className="h-4 w-4 text-[#ff2d3f] border-gray-300 focus:ring-[#ff2d3f]"
                       />
                       <label htmlFor="inspiration" className="ml-2 text-sm text-black">
                         Cảm hứng (mẹo, câu chuyện, v.v.)
@@ -121,7 +121,7 @@ export default function NotificationSettingsPage() {
                         id="courseSuggestions"
                         checked={courseSuggestions}
                         onChange={() => setCourseSuggestions(!courseSuggestions)}
-                        className="h-4 w-4 text-[#1dbe70] border-gray-300 focus:ring-[#1dbe70]"
+                        className="h-4 w-4 text-[#ff2d3f] border-gray-300 focus:ring-[#ff2d3f]"
                       />
                       <label htmlFor="courseSuggestions" className="ml-2 text-sm text-black">
                         Gợi ý khóa học
@@ -134,7 +134,7 @@ export default function NotificationSettingsPage() {
                         id="instructorNotifications"
                         checked={instructorNotifications}
                         onChange={() => setInstructorNotifications(!instructorNotifications)}
-                        className="h-4 w-4 text-[#1dbe70] border-gray-300 focus:ring-[#1dbe70]"
+                        className="h-4 w-4 text-[#ff2d3f] border-gray-300 focus:ring-[#ff2d3f]"
                       />
                       <label htmlFor="instructorNotifications" className="ml-2 text-sm text-black">
                         Thông báo từ giảng viên
@@ -155,7 +155,7 @@ export default function NotificationSettingsPage() {
 
               {/* Save Button */}
               <div className="flex justify-start mb-5">
-                <button className="bg-[#00FF84] hover:bg-[#00FF84]/80 text-black py-2 px-8 rounded-lg shadow-custom transition-colors duration-300 text-sm font-medium">
+                <button className="bg-[#ffd829] hover:bg-[#ffd829]/80 text-black py-2 px-8 rounded-lg shadow-custom transition-colors duration-300 text-sm font-medium">
                   Lưu
                 </button>
               </div>

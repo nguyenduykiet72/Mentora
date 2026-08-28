@@ -98,7 +98,7 @@ const CourseCardComponent = ({ course, index, onAddToCart }: CourseCardProps) =>
     if (loading) {
       return (
         <button
-          className="bg-[#f3f4f6] text-gray-500 py-2 px-4 rounded-md w-full font-medium text-sm sm:text-base"
+          className="w-full border-2 border-black bg-[#f3f4f6] px-4 py-2 text-sm font-black text-gray-500 sm:text-base"
           disabled
         >
           Đang tải...
@@ -109,7 +109,7 @@ const CourseCardComponent = ({ course, index, onAddToCart }: CourseCardProps) =>
     if (error) {
       return (
         <button
-          className="bg-[#29cc60] text-white py-2 px-4 rounded-md w-full font-medium text-sm sm:text-base"
+          className="w-full border-2 border-black bg-[#ff2d3f] px-4 py-2 text-sm font-black text-white shadow-[4px_4px_0_#151416] transition-transform hover:-translate-y-0.5 sm:text-base"
           onClick={(e) => onAddToCart(courseId, e)}
         >
           Thêm vào giỏ hàng
@@ -120,7 +120,7 @@ const CourseCardComponent = ({ course, index, onAddToCart }: CourseCardProps) =>
     if (!courseAccess) {
       return (
         <button
-          className="bg-[#29cc60] text-white py-2 px-4 rounded-md w-full font-medium text-sm sm:text-base"
+          className="w-full border-2 border-black bg-[#ff2d3f] px-4 py-2 text-sm font-black text-white shadow-[4px_4px_0_#151416] transition-transform hover:-translate-y-0.5 sm:text-base"
           onClick={(e) => onAddToCart(courseId, e)}
         >
           Thêm vào giỏ hàng
@@ -131,7 +131,7 @@ const CourseCardComponent = ({ course, index, onAddToCart }: CourseCardProps) =>
     if (courseAccess.isInstructor) {
       return (
         <button
-          className="bg-[#1e40af] text-white py-2 px-4 rounded-md w-full font-medium text-sm sm:text-base"
+          className="w-full border-2 border-black bg-[#00d1ff] px-4 py-2 text-sm font-black text-black shadow-[4px_4px_0_#151416] transition-transform hover:-translate-y-0.5 sm:text-base"
           onClick={handleCourseAction}
         >
           Quản lý khóa học
@@ -142,7 +142,7 @@ const CourseCardComponent = ({ course, index, onAddToCart }: CourseCardProps) =>
     if (courseAccess.isEnrolled) {
       return (
         <button
-          className="bg-[#6366f1] text-white py-2 px-4 rounded-md w-full font-medium text-sm sm:text-base"
+          className="w-full border-2 border-black bg-[#ffd829] px-4 py-2 text-sm font-black text-black shadow-[4px_4px_0_#151416] transition-transform hover:-translate-y-0.5 sm:text-base"
           onClick={handleCourseAction}
         >
           Vào học ngay
@@ -152,7 +152,7 @@ const CourseCardComponent = ({ course, index, onAddToCart }: CourseCardProps) =>
 
     return (
       <button
-        className="bg-[#29cc60] text-white py-2 px-4 rounded-md w-full font-medium text-sm sm:text-base"
+        className="w-full border-2 border-black bg-[#ff2d3f] px-4 py-2 text-sm font-black text-white shadow-[4px_4px_0_#151416] transition-transform hover:-translate-y-0.5 sm:text-base"
         onClick={(e) => onAddToCart(courseId, e)}
       >
         Thêm vào giỏ hàng
@@ -161,43 +161,43 @@ const CourseCardComponent = ({ course, index, onAddToCart }: CourseCardProps) =>
   };
 
   return (
-    <div className="w-full group relative">
-      <div>
-        <div className="relative overflow-hidden rounded-lg w-full aspect-video cursor-pointer">
+    <div className="group relative w-full">
+      <div className="h-full border-2 border-black bg-white p-3 shadow-[6px_6px_0_#151416] transition-transform duration-300 group-hover:-translate-y-1">
+        <div className="relative aspect-video w-full cursor-pointer overflow-hidden border-2 border-black bg-[#151416]">
           <Link href={`/courses/${courseId}`}>
             <Image
               src={courseImage}
               alt={course.title || 'Khóa học'}
               width={330}
               height={200}
-              className="object-cover transition-transform duration-500 group-hover:scale-110 w-full h-full"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
             />
           </Link>
         </div>
-        <div className="info">
+        <div className="info p-1 pt-3">
           <div className="head">
             <Link
               href={`/courses/${courseId}`}
-              className="font-bold text-base sm:text-lg mt-2 text-[#303141] line-clamp-2"
+              className="mt-2 line-clamp-2 text-base font-black text-[#151416] hover:text-[#ff2d3f] sm:text-lg"
             >
               {course.title}
             </Link>
           </div>
-          <p className="mt-1 text-sm sm:text-base">{course.instructor}</p>
-          <div className="flex items-center gap-2">
+          <p className="mt-1 text-sm font-semibold text-[#595c73] sm:text-base">{course.instructor}</p>
+          <div className="mt-2 flex items-center gap-2 text-sm font-black">
             {course.rating}
             <StarRating rating={course.rating} />
             <span className="text-[#595c73] text-sm">({course.reviews || 0})</span>
           </div>
-          <div className="flex gap-x-4 text-sm sm:text-base mt-1">
-            <span className="">{course.currentPrice || course.price}</span>
-            <span className="line-through">{course.originalPrice}</span>
+          <div className="mt-2 flex gap-x-4 text-sm font-black sm:text-base">
+            <span>{course.currentPrice || course.price}</span>
+            <span className="font-medium text-[#7b7780] line-through">{course.originalPrice}</span>
           </div>
           {course.isBestSeller ? (
             <Button
               href={`/courses/${courseId}`}
-              backgroundColor="#29cc60"
-              textColor="#ffffff"
+              backgroundColor="#ffd829"
+              textColor="#151416"
               minWidth={90}
               className="mt-3 text-sm sm:text-base"
             >
@@ -209,8 +209,8 @@ const CourseCardComponent = ({ course, index, onAddToCart }: CourseCardProps) =>
               new Date().getTime() - 7 * 24 * 60 * 60 * 1000 ? (
             <Button
               href={`/courses/${courseId}`}
-              backgroundColor="#807be1"
-              textColor="#ffffff"
+              backgroundColor="#00d1ff"
+              textColor="#151416"
               minWidth={90}
               className="mt-3 text-sm sm:text-base"
             >
@@ -221,7 +221,7 @@ const CourseCardComponent = ({ course, index, onAddToCart }: CourseCardProps) =>
       </div>
 
       <div
-        className={`absolute ${popupPosition} top-0 w-[280px] sm:w-[320px] bg-white rounded-lg shadow-xl opacity-0 invisible transform translate-x-2 transition-all duration-300 z-50 group-hover:opacity-100 group-hover:visible group-hover:translate-x-0 border border-gray-200`}
+        className={`absolute ${popupPosition} invisible top-0 z-50 w-[280px] translate-x-2 transform border-2 border-black bg-white opacity-0 shadow-[8px_8px_0_#151416] transition-all duration-300 group-hover:visible group-hover:translate-x-0 group-hover:opacity-100 sm:w-[320px]`}
       >
         <div
           className={`absolute ${
@@ -231,11 +231,13 @@ const CourseCardComponent = ({ course, index, onAddToCart }: CourseCardProps) =>
           <Image src="/dropdown-accessory.svg" alt="dropdown" width={20} height={20} />
         </div>
         <div className="p-4">
-          <h3 className="font-bold text-base sm:text-lg text-gray-800">{course.title}</h3>
-          <p className="text-gray-600 text-xs sm:text-sm mt-1">Đã cập nhật {course.updatedDate}</p>
+          <h3 className="text-base font-black text-[#151416] sm:text-lg">{course.title}</h3>
+          <p className="mt-1 text-xs font-semibold text-[#ff2d3f] sm:text-sm">
+            Đã cập nhật {course.updatedDate}
+          </p>
 
           <div className="mt-2 text-gray-700">
-            <div className="flex items-center text-xs sm:text-sm">
+            <div className="flex items-center text-xs font-bold sm:text-sm">
               <span>
                 Tổng số {course.totalHours} giờ • {course.level} •{' '}
                 {course.subtitle ? 'Phụ đề' : 'Không phụ đề'}
@@ -250,7 +252,7 @@ const CourseCardComponent = ({ course, index, onAddToCart }: CourseCardProps) =>
                   <div key={idx} className="flex items-center gap-x-2 text-xs sm:text-sm mt-1">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      className="h-4 w-4 text-green-600"
+                    className="h-4 w-4 text-[#ff2d3f]"
                       viewBox="0 0 20 20"
                       fill="currentColor"
                     >

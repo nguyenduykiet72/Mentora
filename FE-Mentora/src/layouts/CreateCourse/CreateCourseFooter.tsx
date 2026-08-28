@@ -110,7 +110,7 @@ const CreateCourseFooter = ({ onNext, onBack, nextDisabled = false }: CreateCour
     <footer className="border-t border-gray-200 flex justify-between items-center py-3 px-4 sm:px-6 md:px-8 lg:h-[80px]">
       <button
         onClick={onBack}
-        className="bg-green-500 hover:bg-green-600 text-white px-4 sm:px-6 py-2 rounded-md transition-colors text-sm md:text-base font-robotoCondensed"
+        className="bg-[#fff7c7]0 hover:bg-[#ff2d3f] text-white px-4 sm:px-6 py-2 rounded-md transition-colors text-sm md:text-base font-robotoCondensed"
       >
         Trước
       </button>
@@ -118,7 +118,7 @@ const CreateCourseFooter = ({ onNext, onBack, nextDisabled = false }: CreateCour
       <button
         onClick={currentStep === totalSteps ? handleFinish : onNext}
         disabled={nextDisabled || isSubmitting || (currentStep === 1 && !isFormValid)}
-        className={`bg-green-500 hover:bg-green-600 text-white px-4 sm:px-6 py-2 rounded-md transition-colors text-sm md:text-base font-robotoCondensed flex items-center ${nextDisabled || isSubmitting || (currentStep === 1 && !isFormValid) ? 'opacity-50 cursor-not-allowed' : ''}`}
+        className={`bg-[#fff7c7]0 hover:bg-[#ff2d3f] text-white px-4 sm:px-6 py-2 rounded-md transition-colors text-sm md:text-base font-robotoCondensed flex items-center ${nextDisabled || isSubmitting || (currentStep === 1 && !isFormValid) ? 'opacity-50 cursor-not-allowed' : ''}`}
       >
         {isSubmitting && (
           <svg

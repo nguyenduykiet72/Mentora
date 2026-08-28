@@ -1,305 +1,99 @@
 import React from 'react';
 import Link from 'next/link';
+import { ArrowRight, Code2, Palette, Rocket, Trophy } from 'lucide-react';
+
+const columns = [
+  {
+    title: 'AI loadout',
+    icon: Trophy,
+    accent: 'bg-[#ffd829]',
+    links: [
+      ['ChatGPT workflow', '4,393,788 learners', '/courses/chatgpt'],
+      ['Prompt engineering', '1,204,120 learners', '/courses/prompt-engineering'],
+      ['AI automation', '956,420 learners', '/courses/ai-automation'],
+    ],
+  },
+  {
+    title: 'Development',
+    icon: Code2,
+    accent: 'bg-[#00d1ff]',
+    links: [
+      ['Python', '47,951,644 learners', '/courses/python'],
+      ['Web Development', '14,041,790 learners', '/courses/web-development'],
+      ['Data Science', '7,817,815 learners', '/courses/data-science'],
+    ],
+  },
+  {
+    title: 'Creative route',
+    icon: Palette,
+    accent: 'bg-[#ff2d3f] text-white',
+    links: [
+      ['Blender', '2,924,000 learners', '/courses/blender'],
+      ['Graphic Design', '4,504,892 learners', '/courses/graphic-design'],
+      ['UX Design', '2,074,975 learners', '/courses/ux-design'],
+    ],
+  },
+  {
+    title: 'Business rank',
+    icon: Rocket,
+    accent: 'bg-[#151416] text-white',
+    links: [
+      ['PMP', '2,584,638 learners', '/courses/pmp'],
+      ['Microsoft Power BI', '4,960,687 learners', '/courses/power-bi'],
+      ['Project Management', '4,005,449 learners', '/courses/project-management'],
+    ],
+  },
+];
 
 const TrendingNow = () => {
   return (
-    <div className="py-8 px-4 bg-gray-50 mt-10">
-      <div className="max-w-[1340px] mx-auto">
-        <h2 className="text-3xl font-bold text-gray-800 mb-6 pb-2 border-b border-gray-200">
-          Trending Now
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          {/* Featured Skill - First Column */}
-          <div className="space-y-3">
-            <div>
-              <h3 className="text-xl font-bold text-gray-800">ChatGPT is a top skill</h3>
-              <Link
-                href="/courses/chatgpt"
-                className="text-[#29cc60] hover:text-[#25ad53] flex items-center text-sm font-medium mt-1"
-              >
-                See ChatGPT courses
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="ml-1"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </Link>
-              <p className="text-sm text-gray-600 mt-1">4,393,788 learners</p>
-            </div>
-
-            <Link
-              href="/trending-skills"
-              className="inline-block w-full text-center border border-gray-300 rounded py-2 px-4 mt-4 text-gray-700 hover:bg-gray-100 transition-colors"
-            >
-              <span className="flex items-center justify-center">
-                Show all trending skills
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="ml-1"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </span>
-            </Link>
+    <section className="mt-16 border-y-2 border-black bg-[#151416] px-4 py-12 text-white">
+      <div className="persona-shell">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="persona-kicker">Live board</span>
+            <h2 className="mt-4 text-4xl font-black leading-tight sm:text-5xl">
+              Trending routes
+            </h2>
           </div>
+          <Link
+            href="/trending-skills"
+            className="inline-flex items-center self-start border-2 border-white px-4 py-3 font-black transition-colors hover:bg-white hover:text-black sm:self-end"
+          >
+            Show all skills
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Link>
+        </div>
 
-          {/* Development - Second Column */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold text-gray-800">Development</h3>
-
-            <div className="space-y-5">
-              <div>
-                <Link
-                  href="/courses/python"
-                  className="text-[#29cc60] hover:text-[#25ad53] flex items-center"
-                >
-                  Python
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="ml-1"
-                  >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <p className="text-sm text-gray-600">47,951,644 learners</p>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {columns.map(({ title, icon: Icon, accent, links }) => (
+            <div key={title} className="border-2 border-white/35 bg-white p-5 text-black">
+              <div className="mb-5 flex items-center gap-3">
+                <div className={`flex h-11 w-11 items-center justify-center border-2 border-black ${accent}`}>
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="text-xl font-black">{title}</h3>
               </div>
 
-              <div>
-                <Link
-                  href="/courses/web-development"
-                  className="text-[#29cc60] hover:text-[#25ad53] flex items-center"
-                >
-                  Web Development
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="ml-1"
-                  >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <p className="text-sm text-gray-600">14,041,790 learners</p>
-              </div>
-
-              <div>
-                <Link
-                  href="/courses/data-science"
-                  className="text-[#29cc60] hover:text-[#25ad53] flex items-center"
-                >
-                  Data Science
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="ml-1"
-                  >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <p className="text-sm text-gray-600">7,817,815 learners</p>
+              <div className="space-y-4">
+                {links.map(([label, learners, href]) => (
+                  <div key={label} className="border-l-4 border-[#ff2d3f] pl-3">
+                    <Link
+                      href={href}
+                      className="group inline-flex items-center font-black text-[#151416] hover:text-[#ff2d3f]"
+                    >
+                      {label}
+                      <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                    <p className="text-sm font-semibold text-[#6c6870]">{learners}</p>
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
-
-          {/* Design - Third Column */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold text-gray-800">Design</h3>
-
-            <div className="space-y-5">
-              <div>
-                <Link
-                  href="/courses/blender"
-                  className="text-[#29cc60] hover:text-[#25ad53] flex items-center"
-                >
-                  Blender
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="ml-1"
-                  >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <p className="text-sm text-gray-600">2,924,000 learners</p>
-              </div>
-
-              <div>
-                <Link
-                  href="/courses/graphic-design"
-                  className="text-[#29cc60] hover:text-[#25ad53] flex items-center"
-                >
-                  Graphic Design
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="ml-1"
-                  >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <p className="text-sm text-gray-600">4,504,892 learners</p>
-              </div>
-
-              <div>
-                <Link
-                  href="/courses/ux-design"
-                  className="text-[#29cc60] hover:text-[#25ad53] flex items-center"
-                >
-                  User Experience (UX) Design
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="ml-1"
-                  >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <p className="text-sm text-gray-600">2,074,975 learners</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Business - Fourth Column */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold text-gray-800">Business</h3>
-
-            <div className="space-y-5">
-              <div>
-                <Link
-                  href="/courses/pmp"
-                  className="text-[#29cc60] hover:text-[#25ad53] flex items-center"
-                >
-                  PMI Project Management Professional (PMP)
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="ml-1"
-                  >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <p className="text-sm text-gray-600">2,584,638 learners</p>
-              </div>
-
-              <div>
-                <Link
-                  href="/courses/power-bi"
-                  className="text-[#29cc60] hover:text-[#25ad53] flex items-center"
-                >
-                  Microsoft Power BI
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="ml-1"
-                  >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <p className="text-sm text-gray-600">4,960,687 learners</p>
-              </div>
-
-              <div>
-                <Link
-                  href="/courses/project-management"
-                  className="text-[#29cc60] hover:text-[#25ad53] flex items-center"
-                >
-                  Project Management
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="ml-1"
-                  >
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-                <p className="text-sm text-gray-600">4,005,449 learners</p>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

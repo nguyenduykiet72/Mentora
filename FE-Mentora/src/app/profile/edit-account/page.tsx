@@ -120,7 +120,7 @@ export default function SecurityPage() {
                     </div>
                   </div>
                 </div>
-                <button className="w-10 h-8 bg-[#1dbe70] rounded flex items-center justify-center text-white">
+                <button className="w-10 h-8 bg-[#ff2d3f] rounded flex items-center justify-center text-white">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-5 w-5"
@@ -187,7 +187,7 @@ export default function SecurityPage() {
                   <button
                     onClick={handlePasswordChange}
                     disabled={isSubmitting}
-                    className="bg-[#00FF84] hover:bg-[#00FF84]/80 text-black py-2 px-3 rounded transition-colors duration-300 w-[157px] text-sm font-semibold disabled:opacity-50 flex items-center justify-center"
+                    className="bg-[#ffd829] hover:bg-[#ffd829]/80 text-black py-2 px-3 rounded transition-colors duration-300 w-[157px] text-sm font-semibold disabled:opacity-50 flex items-center justify-center"
                   >
                     {isSubmitting ? (
                       <>
@@ -229,14 +229,14 @@ export default function SecurityPage() {
                     Tăng cường bảo mật tài khoản của bạn bằng cách yêu cầu nhập mã được gửi qua
                     email khi bạn đăng nhập. Để biết thêm thông tin và cách thức hoạt động của xác
                     thực hai yếu tố, hãy tham khảo{' '}
-                    <a href="#" className="text-[#1dbe70] hover:underline">
+                    <a href="#" className="text-[#ff2d3f] hover:underline">
                       bài viết trong Trung tâm trợ giúp
                     </a>{' '}
                     của chúng tôi.
                   </p>
                   <button
                     onClick={() => setTwoFactorEnabled(!twoFactorEnabled)}
-                    className="bg-[#00FF84] hover:bg-[#00FF84]/80 text-black py-2 px-2 rounded transition-colors duration-300 w-[95px] text-sm font-semibold"
+                    className="bg-[#ffd829] hover:bg-[#ffd829]/80 text-black py-2 px-2 rounded transition-colors duration-300 w-[95px] text-sm font-semibold"
                   >
                     {twoFactorEnabled ? 'Vô hiệu hóa' : 'Cho phép'}
                   </button>

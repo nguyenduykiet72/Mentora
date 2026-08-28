@@ -40,7 +40,7 @@ const CreateCourseHeader = ({ currentStep = 1 }: CreateCourseHeaderProps) => {
 
       <button
         onClick={() => router.push('/')}
-        className="text-green-500 hover:text-green-600 transition-colors text-sm md:text-base font-robotoCondensed"
+        className="text-green-500 hover:text-[#00a7cc] transition-colors text-sm md:text-base font-robotoCondensed"
       >
         Thoát
       </button>

@@ -414,7 +414,7 @@ const Header = () => {
           </div>
         </div>
       )}
-      <header className="h-auto md:h-[72px] bg-white shadow-custom relative">
+      <header className="sticky top-0 z-40 h-auto border-b-2 border-black bg-white/95 shadow-[0_5px_0_#151416] backdrop-blur md:h-[76px]">
         <div className="flex flex-col md:flex-row md:px-6">
           <div className="flex items-center justify-between px-6 py-4 md:hidden">
             <Link href="/" legacyBehavior className="cursor-pointer">
@@ -456,7 +456,7 @@ const Header = () => {
           </div>
 
           <nav
-            className={`flex-1 ${mobileMenuOpen ? 'flex' : 'hidden'} md:flex flex-col md:flex-row justify-between items-center gap-4 px-6 pb-4 md:pb-0 md:px-0`}
+            className={`flex-1 ${mobileMenuOpen ? 'flex' : 'hidden'} flex-col items-center justify-between gap-4 px-6 pb-4 md:flex md:flex-row md:px-0 md:pb-0`}
           >
             <div className="hidden md:block mb-2">
               <Link href="/" legacyBehavior>
@@ -472,11 +472,11 @@ const Header = () => {
             </div>
             {/* Categories Dropdown */}
             <div className="relative w-full md:w-auto text-center my-3 cursor-pointer group">
-              <span className="block p-2 transition-all duration-200 hover:text-[#1dbe70] hover:bg-[#c6f1dd] hover:rounded-xl">
+              <span className="block border-2 border-transparent p-2 font-black transition-all duration-200 hover:border-black hover:bg-[#fff0a3] hover:text-[#ff2d3f]">
                 Danh mục
               </span>
               <div className="absolute left-0 top-6 md:left-[-20px] pt-[30px] pb-[30px] z-10 hidden group-hover:block w-full md:w-auto">
-                <ul className="bg-white border border-gray-200 shadow-custom w-full rounded-md overflow-hidden">
+                <ul className="w-full overflow-hidden border-2 border-black bg-white shadow-[7px_7px_0_#151416]">
                   {categories.map((category) => (
                     <li
                       key={category.categoryId}
@@ -484,7 +484,7 @@ const Header = () => {
                     >
                       <Link
                         href={`/categories/${category.name.toLowerCase()}`}
-                        className="flex justify-between items-center px-5 py-3 min-w-[250px] tracking-[0.5px] hover:text-[#1dbe70] hover:bg-[#c5f3dd] transition-all duration-200"
+                        className="flex min-w-[250px] items-center justify-between px-5 py-3 font-bold tracking-[0.5px] transition-all duration-200 hover:bg-[#fff0a3] hover:text-[#ff2d3f]"
                       >
                         <span>{getCategoryDisplayName(category.name || '')}</span>
                         <svg
@@ -507,7 +507,7 @@ const Header = () => {
             </div>
             {/* Search Bar */}
             <div
-              className="w-full md:flex-1 mx-0 my-3 cursor-pointer h-[50px] border border-black rounded-[15px] relative"
+              className="relative mx-0 my-3 h-[50px] w-full cursor-pointer border-2 border-black bg-[#f7f4ee] shadow-[4px_4px_0_#151416] md:flex-1"
               ref={searchRef}
             >
               <form
@@ -517,14 +517,14 @@ const Header = () => {
                 <input
                   type="text"
                   placeholder="Tìm kiếm gì đó"
-                  className="flex-1 outline-none border-none bg-transparent ml-[14px]"
+                  className="ml-[14px] flex-1 border-none bg-transparent font-semibold outline-none placeholder:text-[#5f5a61]"
                   value={searchQuery}
                   onChange={handleSearchChange}
                   onFocus={() => searchQuery && setShowResults(true)}
                 />
                 <button type="submit" className="outline-none border-none bg-transparent">
                   {isLoading ? (
-                    <div className="w-6 h-6 border-t-2 border-[#1dbe70] rounded-full animate-spin"></div>
+                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-black border-t-[#ff2d3f]"></div>
                   ) : (
                     <Image src="/search.svg" alt="search" width={24} height={24} />
                   )}
@@ -533,13 +533,13 @@ const Header = () => {
 
               {/* Search Results Dropdown */}
               {showResults && searchResults.length > 0 && (
-                <div className="absolute left-0 right-0 top-[55px] bg-white shadow-lg rounded-md z-20 max-h-[400px] overflow-y-auto">
+                <div className="absolute left-0 right-0 top-[58px] z-20 max-h-[400px] overflow-y-auto border-2 border-black bg-white shadow-[6px_6px_0_#151416]">
                   <ul className="py-2">
                     {searchResults.map((course: any) => (
                       <li key={course.courseId} className="hover:bg-[#f5f5f5]">
                         <Link
                           href={`/search?query=${encodeURIComponent(searchQuery)}`}
-                          className="block px-4 py-2 text-gray-800 hover:text-[#1dbe70]"
+                          className="block px-4 py-2 text-gray-800 hover:text-[#ff2d3f]"
                           onClick={() => setShowResults(false)}
                         >
                           <div className="flex items-center">
@@ -572,7 +572,7 @@ const Header = () => {
                   <div className="px-4 py-2 border-t border-gray-200">
                     <Link
                       href={`/search?query=${encodeURIComponent(searchQuery)}`}
-                      className="text-[#1dbe70] hover:underline text-sm block py-1 text-center"
+                      className="text-[#ff2d3f] hover:underline text-sm block py-1 text-center"
                       onClick={() => setShowResults(false)}
                     >
                       Xem tất cả kết quả
@@ -584,13 +584,13 @@ const Header = () => {
             {/* Navigation Links */}
             <ul className="flex flex-col md:flex-row items-center w-full md:w-auto gap-x-2">
               {isLoading ? (
-                <li className="w-full md:w-auto text-center mx-0 my-3">
-                  <div className="w-6 h-6 border-t-2 border-[#1dbe70] rounded-full animate-spin mx-auto"></div>
+              <li className="mx-0 my-3 w-full text-center md:w-auto">
+                  <div className="mx-auto h-6 w-6 animate-spin rounded-full border-2 border-black border-t-[#ff2d3f]"></div>
                 </li>
               ) : isLoggedIn ? (
                 <>
                   <li className="relative w-full md:w-auto text-center mx-0 my-3 cursor-pointer group">
-                    <span className="block py-2 px-3 transition-all duration-200 hover:text-[#1dbe70] hover:bg-[#c6f1dd] hover:rounded-md">
+                    <span className="block py-2 px-3 transition-all duration-200 hover:text-[#ff2d3f] hover:bg-[#fff0a3] hover:rounded-md">
                       Giảng dạy
                     </span>
                     <div className="absolute right-0 md:right-0 pt-[30px] pb-[30px] z-10 hidden group-hover:block w-full">
@@ -603,7 +603,7 @@ const Header = () => {
                           <Link
                             href="#!"
                             onClick={handleTeachingClick}
-                            className="flex justify-center items-center tracking-[1px] border border-[#1dbe70] text-white font-normal text-sm m-[3px] min-w-[80px] h-[40px] bg-[#1dbe70] hover:bg-[#18a862] transition-colors"
+                            className="flex justify-center items-center tracking-[1px] border border-[#ff2d3f] text-white font-normal text-sm m-[3px] min-w-[80px] h-[40px] bg-[#ff2d3f] hover:bg-[#d91f30] transition-colors"
                           >
                             Bắt đầu
                           </Link>
@@ -614,7 +614,7 @@ const Header = () => {
                   <li className="relative w-full md:w-auto text-center mx-0 my-3 cursor-pointer group">
                     <span
                       onClick={() => router.push('/my-course/learning')}
-                      className="block py-2 px-3 transition-all duration-200 hover:text-[#1dbe70] hover:bg-[#c6f1dd] hover:rounded-md cursor-pointer"
+                      className="block py-2 px-3 transition-all duration-200 hover:text-[#ff2d3f] hover:bg-[#fff0a3] hover:rounded-md cursor-pointer"
                     >
                       Khoá học của tôi
                     </span>
@@ -657,12 +657,12 @@ const Header = () => {
                                     {enrollment.progress && enrollment.progress > 0 ? (
                                       <div className="mt-1 w-full bg-gray-200 rounded-full h-1.5">
                                         <div
-                                          className="h-1.5 rounded-full bg-[#1dbe70]"
+                                          className="h-1.5 rounded-full bg-[#ff2d3f]"
                                           style={{ width: `${enrollment.progress}%` }}
                                         ></div>
                                       </div>
                                     ) : (
-                                      <p className="text-xs text-[#1dbe70] font-medium">
+                                      <p className="text-xs text-[#ff2d3f] font-medium">
                                         Bắt đầu học
                                       </p>
                                     )}
@@ -680,14 +680,14 @@ const Header = () => {
 
                         <div
                           onClick={() => router.push('/my-course/learning')}
-                          className="mt-3 flex w-full justify-center items-center py-2 px-4 bg-[#1dbe70] text-white text-sm font-medium rounded hover:bg-[#18a862] transition-colors cursor-pointer"
+                          className="mt-3 flex w-full justify-center items-center py-2 px-4 bg-[#ff2d3f] text-white text-sm font-medium rounded hover:bg-[#d91f30] transition-colors cursor-pointer"
                         >
                           Chuyển đến Quá trình học tập của tôi
                         </div>
                       </div>
                     </div>
                   </li>
-                  <li className="w-full md:w-auto text-center mx-0 my-3 cursor-pointer py-2 px-3 transition-all duration-200 hover:text-[#1dbe70] hover:bg-[#c6f1dd] hover:rounded-md">
+                  <li className="w-full md:w-auto text-center mx-0 my-3 cursor-pointer py-2 px-3 transition-all duration-200 hover:text-[#ff2d3f] hover:bg-[#fff0a3] hover:rounded-md">
                     <Link href="/my-course/favorite-list">
                       <Image
                         src="/heart.svg"
@@ -698,7 +698,7 @@ const Header = () => {
                       />
                     </Link>
                   </li>
-                  <li className="w-full md:w-auto text-center mx-0 my-3 cursor-pointer py-2 px-3 transition-all duration-200 hover:text-[#1dbe70] hover:bg-[#c6f1dd] hover:rounded-md">
+                  <li className="w-full md:w-auto text-center mx-0 my-3 cursor-pointer py-2 px-3 transition-all duration-200 hover:text-[#ff2d3f] hover:bg-[#fff0a3] hover:rounded-md">
                     <Link href="/cart">
                       <Image
                         src="/shopping-cart.svg"
@@ -710,20 +710,20 @@ const Header = () => {
                       <span className="md:hidden ml-2">Giỏ hàng</span>
                     </Link>
                   </li>
-                  <li className="w-full md:w-auto text-center mx-0 my-3 cursor-pointer py-2 px-3 transition-all duration-200 hover:text-[#1dbe70] hover:bg-[#c6f1dd] hover:rounded-md">
+                  <li className="w-full md:w-auto text-center mx-0 my-3 cursor-pointer py-2 px-3 transition-all duration-200 hover:text-[#ff2d3f] hover:bg-[#fff0a3] hover:rounded-md">
                     <Link href="#!">
                       <Image src="/bell.svg" alt="bell" width={24} height={24} className="inline" />
                       <span className="md:hidden ml-2">Thông báo</span>
                     </Link>
                   </li>
-                  <li className="relative w-full md:w-auto text-center mx-0 my-3 cursor-pointer group py-2 px-3 transition-all duration-200 hover:text-[#1dbe70] hover:bg-[#c6f1dd] hover:rounded-md">
+                  <li className="relative w-full md:w-auto text-center mx-0 my-3 cursor-pointer group py-2 px-3 transition-all duration-200 hover:text-[#ff2d3f] hover:bg-[#fff0a3] hover:rounded-md">
                     <Link
                       href="/profile"
                       className="flex items-center justify-center md:justify-start"
                     >
                       {isLoading ? (
                         <div className="w-[32px] h-[32px] rounded-full bg-gray-200 flex items-center justify-center">
-                          <div className="w-4 h-4 border-t-2 border-[#1dbe70] rounded-full animate-spin"></div>
+                          <div className="w-4 h-4 border-t-2 border-[#ff2d3f] rounded-full animate-spin"></div>
                         </div>
                       ) : (
                         <Image
@@ -753,7 +753,7 @@ const Header = () => {
                               key={`dropdown-avatar-${avatarKey}`}
                             />
                             <div>
-                              <h3 className="text-base font-bold hover:text-[#1dbe70] text-left">
+                              <h3 className="text-base font-bold hover:text-[#ff2d3f] text-left">
                                 {user?.fullName}
                               </h3>
                               <p className="text-[10px] truncate max-w-[150px]">{user?.email}</p>
@@ -766,7 +766,7 @@ const Header = () => {
                         <li>
                           <Link
                             href="/my-course/learning"
-                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#1dbe70] hover:bg-[#c5f3dd] text-left"
+                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#ff2d3f] hover:bg-[#fff0a3] text-left"
                           >
                             Khóa học của tôi
                           </Link>
@@ -775,7 +775,7 @@ const Header = () => {
                           <Link
                             href="#!"
                             onClick={handleTeachingClick}
-                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#1dbe70] hover:bg-[#c5f3dd] text-left"
+                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#ff2d3f] hover:bg-[#fff0a3] text-left"
                           >
                             Giảng dạy
                           </Link>
@@ -783,7 +783,7 @@ const Header = () => {
                         <li>
                           <Link
                             href="/cart"
-                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#1dbe70] hover:bg-[#c5f3dd] text-left"
+                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#ff2d3f] hover:bg-[#fff0a3] text-left"
                           >
                             Giỏ hàng
                           </Link>
@@ -791,7 +791,7 @@ const Header = () => {
                         <li>
                           <Link
                             href="/my-course/favorite-list"
-                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#1dbe70] hover:bg-[#c5f3dd] text-left"
+                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#ff2d3f] hover:bg-[#fff0a3] text-left"
                           >
                             Danh sách yêu thích
                           </Link>
@@ -802,7 +802,7 @@ const Header = () => {
                         <li>
                           <Link
                             href="/profile"
-                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#1dbe70] hover:bg-[#c5f3dd] text-left"
+                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#ff2d3f] hover:bg-[#fff0a3] text-left"
                           >
                             Hồ sơ
                           </Link>
@@ -810,7 +810,7 @@ const Header = () => {
                         <li>
                           <Link
                             href="/profile/photos"
-                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#1dbe70] hover:bg-[#c5f3dd] text-left"
+                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#ff2d3f] hover:bg-[#fff0a3] text-left"
                           >
                             Ảnh
                           </Link>
@@ -818,7 +818,7 @@ const Header = () => {
                         <li>
                           <Link
                             href="/profile/public"
-                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#1dbe70] hover:bg-[#c5f3dd] text-left"
+                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#ff2d3f] hover:bg-[#fff0a3] text-left"
                           >
                             Xem hồ sơ công khai
                           </Link>
@@ -829,7 +829,7 @@ const Header = () => {
                         <li>
                           <Link
                             href="/profile/payment-methods"
-                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#1dbe70] hover:bg-[#c5f3dd] text-left"
+                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#ff2d3f] hover:bg-[#fff0a3] text-left"
                           >
                             Phương thức thanh toán
                           </Link>
@@ -837,7 +837,7 @@ const Header = () => {
                         <li>
                           <Link
                             href="#!"
-                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#1dbe70] hover:bg-[#c5f3dd] text-left"
+                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#ff2d3f] hover:bg-[#fff0a3] text-left"
                           >
                             Quyền riêng tư
                           </Link>
@@ -845,7 +845,7 @@ const Header = () => {
                         <li>
                           <Link
                             href="#!"
-                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#1dbe70] hover:bg-[#c5f3dd] text-left"
+                            className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#ff2d3f] hover:bg-[#fff0a3] text-left"
                           >
                             Cài đặt thông báo
                           </Link>
@@ -857,7 +857,7 @@ const Header = () => {
                           <div className="flex items-center gap-4">
                             <button
                               onClick={handleLogout}
-                              className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#1dbe70] hover:bg-[#c5f3dd] text-left"
+                              className="flex items-center px-5 py-2.5 min-w-[250px] tracking-[0.5px] text-black hover:text-[#ff2d3f] hover:bg-[#fff0a3] text-left"
                             >
                               Đăng xuất
                             </button>
@@ -870,7 +870,7 @@ const Header = () => {
               ) : (
                 <>
                   <li className="relative w-full md:w-auto text-center mx-0 my-3 cursor-pointer group">
-                    <span className="block py-2 px-3 transition-all duration-200 hover:text-[#1dbe70] hover:bg-[#c6f1dd] hover:rounded-md">
+                    <span className="block py-2 px-3 transition-all duration-200 hover:text-[#ff2d3f] hover:bg-[#fff0a3] hover:rounded-md">
                       Giảng dạy
                     </span>
                     <div className="absolute right-0 md:right-0 pt-[30px] pb-[30px] z-10 hidden group-hover:block w-full">
@@ -883,7 +883,7 @@ const Header = () => {
                           <Link
                             href="#!"
                             onClick={handleTeachingClick}
-                            className="flex justify-center items-center tracking-[1px] border border-black text-white font-normal text-sm m-[3px] min-w-[80px] h-[40px] bg-[#1dbe70] hover:bg-[#18a862] transition-colors"
+                            className="flex justify-center items-center tracking-[1px] border border-black text-white font-normal text-sm m-[3px] min-w-[80px] h-[40px] bg-[#ff2d3f] hover:bg-[#d91f30] transition-colors"
                           >
                             Đăng ký giảng dạy
                           </Link>
@@ -891,7 +891,7 @@ const Header = () => {
                       </div>
                     </div>
                   </li>
-                  <li className="w-full md:w-auto text-center mx-0 my-3 cursor-pointer py-2 px-3 transition-all duration-200 hover:text-[#1dbe70] hover:bg-[#c6f1dd] hover:rounded-md">
+                  <li className="w-full md:w-auto text-center mx-0 my-3 cursor-pointer py-2 px-3 transition-all duration-200 hover:text-[#ff2d3f] hover:bg-[#fff0a3] hover:rounded-md">
                     <Link href="/cart">
                       <Image
                         src="/shopping-cart.svg"
@@ -914,7 +914,7 @@ const Header = () => {
                   <li className="w-full md:w-auto text-center mx-0 my-3">
                     <Link
                       href="/register"
-                      className="block py-2 px-4 border border-[#00FF84] bg-[#00FF84] text-black rounded-md transition-all duration-200 hover:bg-[#18a35e]"
+                      className="block py-2 px-4 border border-[#ffd829] bg-[#ffd829] text-black rounded-md transition-all duration-200 hover:bg-[#e6bd00]"
                     >
                       Đăng kí
                     </Link>

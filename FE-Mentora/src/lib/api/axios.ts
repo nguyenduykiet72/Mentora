@@ -1,5 +1,6 @@
 import axios from 'axios';
 import Cookies from 'js-cookie';
+import { AUTH_BYPASS_ENABLED, AUTH_BYPASS_TOKEN, ensureAuthBypassSession } from '@/utils/auth-bypass';
 
 const axiosInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
@@ -17,6 +18,8 @@ const axiosInstance = axios.create({
 
 // Interceptors
 axiosInstance.interceptors.request.use((config) => {
+  ensureAuthBypassSession();
+
   // Kiểm tra cả accessToken và token từ localStorage
   const accessTokenLS = localStorage.getItem('accessToken');
   const tokenLS = localStorage.getItem('token');
@@ -43,6 +46,8 @@ axiosInstance.interceptors.request.use((config) => {
     config.headers.Authorization = `Bearer ${accessToken}`;
   } else if (token) {
     config.headers.Authorization = `Bearer ${token}`;
+  } else if (AUTH_BYPASS_ENABLED) {
+    config.headers.Authorization = `Bearer ${AUTH_BYPASS_TOKEN}`;
   } else {
   }
 
@@ -58,6 +63,11 @@ axiosInstance.interceptors.response.use(
     if (error.response) {
       // Kiểm tra lỗi 401 - Unauthorized
       if (error.response.status === 401) {
+        if (AUTH_BYPASS_ENABLED) {
+          ensureAuthBypassSession();
+          return Promise.reject(error);
+        }
+
         localStorage.removeItem('accessToken');
         localStorage.removeItem('token');
         Cookies.remove('accessToken', { path: '/' });

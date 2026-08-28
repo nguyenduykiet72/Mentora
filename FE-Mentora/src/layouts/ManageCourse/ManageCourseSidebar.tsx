@@ -93,8 +93,8 @@ const ManageCourseSidebar = ({ courseId }: ManageCourseSidebarProps) => {
                       href={item.path}
                       className={`flex items-center py-1 ${
                         isActive
-                          ? 'text-green-600 font-medium'
-                          : 'text-gray-700 hover:text-green-600'
+                          ? 'text-[#00a7cc] font-medium'
+                          : 'text-gray-700 hover:text-[#00a7cc]'
                       } transition-colors`}
                     >
                       <div className={`w-5 h-5 rounded-full mr-2 flex items-center justify-center`}>
@@ -119,7 +119,7 @@ const ManageCourseSidebar = ({ courseId }: ManageCourseSidebarProps) => {
                       )}
                     </Link>
                     {isActive && (
-                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-green-500"></div>
+                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#fff7c7]0"></div>
                     )}
                   </li>
                 );

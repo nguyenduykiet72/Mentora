@@ -23,8 +23,8 @@ export default function ProfileLayout({
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="w-12 h-12 border-t-4 border-[#1dbe70] border-solid rounded-full animate-spin"></div>
+      <div className="flex min-h-screen items-center justify-center bg-[#f7f4ee]">
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-black border-t-[#ff2d3f]"></div>
       </div>
     );
   }

@@ -102,7 +102,7 @@ const InstructorRegisterPage = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-16 h-16 border-t-4 border-[#1dbe70] rounded-full animate-spin"></div>
+        <div className="w-16 h-16 border-t-4 border-[#ff2d3f] rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -121,7 +121,7 @@ const InstructorRegisterPage = () => {
 
         <div className="bg-white shadow-lg rounded-xl overflow-hidden">
           <div className="flex flex-col md:flex-row">
-            <div className="md:w-1/2 relative min-h-[300px] bg-gradient-to-r from-green-400 to-blue-500">
+            <div className="md:w-1/2 relative min-h-[300px] bg-gradient-to-r from-[#ff2d3f] to-blue-500">
               <div className="absolute inset-0 flex items-center justify-center flex-col text-white p-8">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -148,7 +148,7 @@ const InstructorRegisterPage = () => {
               {error && <div className="mb-4 p-3 bg-red-100 text-red-700 rounded-md">{error}</div>}
 
               {success && (
-                <div className="mb-4 p-3 bg-green-100 text-green-700 rounded-md">{success}</div>
+                <div className="mb-4 p-3 bg-[#fff7c7] text-[#ff2d3f] rounded-md">{success}</div>
               )}
 
               <form onSubmit={handleSubmit}>
@@ -165,7 +165,7 @@ const InstructorRegisterPage = () => {
                     name="instructorName"
                     value={formData.instructorName}
                     onChange={handleChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1dbe70]"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff2d3f]"
                     placeholder="Nguyễn Văn A"
                   />
                 </div>
@@ -180,7 +180,7 @@ const InstructorRegisterPage = () => {
                     value={formData.bio}
                     onChange={handleChange}
                     rows={3}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1dbe70]"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff2d3f]"
                     placeholder="Giảng viên có X năm kinh nghiệm..."
                   />
                 </div>
@@ -198,7 +198,7 @@ const InstructorRegisterPage = () => {
                     value={formData.experience}
                     onChange={handleChange}
                     rows={3}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1dbe70]"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff2d3f]"
                     placeholder="Senior Developer tại..."
                   />
                 </div>
@@ -207,7 +207,7 @@ const InstructorRegisterPage = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`w-full bg-[#1dbe70] hover:bg-[#18a862] text-white font-bold py-3 px-6 rounded-md transition-colors ${
+                    className={`w-full bg-[#ff2d3f] hover:bg-[#d91f30] text-white font-bold py-3 px-6 rounded-md transition-colors ${
                       isSubmitting ? 'opacity-70 cursor-not-allowed' : ''
                     }`}
                   >
@@ -247,7 +247,7 @@ const InstructorRegisterPage = () => {
 
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           <div className="bg-white p-6 rounded-lg shadow-md">
-            <div className="flex items-center justify-center h-12 w-12 rounded-md bg-[#1dbe70] text-white mb-4">
+            <div className="flex items-center justify-center h-12 w-12 rounded-md bg-[#ff2d3f] text-white mb-4">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-6 w-6"
@@ -270,7 +270,7 @@ const InstructorRegisterPage = () => {
           </div>
 
           <div className="bg-white p-6 rounded-lg shadow-md">
-            <div className="flex items-center justify-center h-12 w-12 rounded-md bg-[#1dbe70] text-white mb-4">
+            <div className="flex items-center justify-center h-12 w-12 rounded-md bg-[#ff2d3f] text-white mb-4">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-6 w-6"
@@ -293,7 +293,7 @@ const InstructorRegisterPage = () => {
           </div>
 
           <div className="bg-white p-6 rounded-lg shadow-md">
-            <div className="flex items-center justify-center h-12 w-12 rounded-md bg-[#1dbe70] text-white mb-4">
+            <div className="flex items-center justify-center h-12 w-12 rounded-md bg-[#ff2d3f] text-white mb-4">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-6 w-6"

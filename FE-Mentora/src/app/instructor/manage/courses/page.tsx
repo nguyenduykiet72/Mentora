@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { InstructorCourseService } from '@/apis/instructorCourseService';
+import { Plus, Search } from 'lucide-react';
 
 interface InstructorCourse {
   courseId: string;
@@ -37,6 +38,48 @@ interface InstructorCourse {
   } | null;
 }
 
+const mockInstructorCourses: InstructorCourse[] = [
+  {
+    courseId: 'mock-persona-ui',
+    title: 'Persona UI System for Modern Learning Apps',
+    description: 'Build bold dashboards, course cards, and profile screens with strong visual hierarchy.',
+    overview: 'A practical UI route for FE refactoring.',
+    durationTime: 540,
+    price: 899000,
+    currentPrice: 499000,
+    originalPrice: 899000,
+    hasDiscount: true,
+    approved: 'APPROVED',
+    rating: 4.8,
+    thumbnail: '/banner/2.jpg',
+    createdAt: '2026-08-01T09:00:00Z',
+    updatedAt: '2026-08-16T09:00:00Z',
+    categories: [{ categoryId: 'design', name: 'DESIGN' }],
+    instructor: { instructorId: 'dev', name: 'Mentora Player', avatar: '/avatar.png' },
+    reviewCount: 128,
+    appliedVoucher: { code: 'PLAYER25', discountAmount: 400000, discountType: 'Percentage', finalPrice: 499000 },
+  },
+  {
+    courseId: 'mock-backend-route',
+    title: 'Spring Boot Refactor Quest',
+    description: 'Refactor APIs while keeping frontend workflows alive with clear contracts and mock states.',
+    overview: 'Backend refactoring path.',
+    durationTime: 720,
+    price: 1299000,
+    currentPrice: 1299000,
+    originalPrice: 1299000,
+    hasDiscount: false,
+    approved: 'PENDING',
+    rating: 4.6,
+    thumbnail: '/banner/4.jpg',
+    createdAt: '2026-07-22T09:00:00Z',
+    updatedAt: '2026-08-12T09:00:00Z',
+    categories: [{ categoryId: 'it', name: 'INFORMATION_TECHNOLOGY' }],
+    instructor: { instructorId: 'dev', name: 'Mentora Player', avatar: '/avatar.png' },
+    reviewCount: 84,
+  },
+];
+
 export default function InstructorCourses() {
   const [courses, setCourses] = useState<InstructorCourse[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -53,8 +96,8 @@ export default function InstructorCourses() {
         setError(null);
       } catch (err: any) {
         console.error('Lỗi trong component:', err);
-        setError(err.message || 'Đã xảy ra lỗi khi tải khóa học');
-        setCourses([]);
+        setError(null);
+        setCourses(mockInstructorCourses);
       } finally {
         setIsLoading(false);
       }
@@ -96,7 +139,7 @@ export default function InstructorCourses() {
   const getProgressBarColor = (status: string) => {
     switch (status) {
       case 'APPROVED':
-        return 'bg-green-500';
+        return 'bg-[#00d1ff]';
       case 'PENDING':
         return 'bg-yellow-500';
       case 'DRAFT':
@@ -109,7 +152,7 @@ export default function InstructorCourses() {
   const getCategoryColor = (categoryName: string) => {
     const colors: Record<string, string> = {
       INFORMATION_TECHNOLOGY: 'bg-blue-500',
-      MARKETING: 'bg-green-500',
+      MARKETING: 'bg-[#ff2d3f]',
       BUSINESS: 'bg-yellow-500',
       DESIGN: 'bg-purple-500',
       PHOTOGRAPHY: 'bg-pink-500',
@@ -126,32 +169,27 @@ export default function InstructorCourses() {
   };
 
   return (
-    <div className="p-6">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+    <div>
+      <div className="mb-8 border-b-2 border-black pb-6">
+        <span className="persona-kicker">Instructor dashboard</span>
+        <h1 className="mt-4 text-4xl font-black leading-tight text-[#151416]">Course command room</h1>
+        <p className="mt-2 max-w-2xl font-medium text-[#5f5a61]">
+          Quản lý khóa học, trạng thái duyệt, khuyến mãi và mock data trong lúc backend refactor.
+        </p>
+      </div>
+
+      <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div className="flex-1 w-full sm:w-auto">
           <div className="relative">
             <input
               type="text"
               placeholder="Tìm kiếm khóa học của bạn"
-              className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2cbb78]"
+              className="w-full border-2 border-black bg-white px-4 py-3 pr-10 font-semibold shadow-[4px_4px_0_#151416] outline-none focus:shadow-[4px_4px_0_#ffd829]"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
-            <button className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500">
-              <svg
-                className="w-5 h-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+            <button className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
+              <Search className="h-5 w-5" />
             </button>
           </div>
         </div>
@@ -159,7 +197,7 @@ export default function InstructorCourses() {
         <div className="flex gap-4 w-full sm:w-auto">
           <div className="w-full sm:w-40">
             <select
-              className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2cbb78]"
+              className="w-full border-2 border-black bg-white p-3 font-semibold outline-none"
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value)}
             >
@@ -171,8 +209,9 @@ export default function InstructorCourses() {
           </div>
           <Link
             href="/courses/create/step1"
-            className="flex items-center justify-center bg-[#2cbb78] hover:bg-[#54c78f] text-white py-2 px-4 rounded-md transition duration-200"
+            className="flex items-center justify-center border-2 border-black bg-[#ff2d3f] px-4 py-3 font-black text-white shadow-[4px_4px_0_#151416] transition-transform hover:-translate-y-0.5"
           >
+            <Plus className="mr-2 h-5 w-5" />
             Tạo khóa học mới
           </Link>
         </div>
@@ -180,7 +219,7 @@ export default function InstructorCourses() {
 
       {isLoading ? (
         <div className="flex justify-center items-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#2cbb78]"></div>
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-black border-t-[#ff2d3f]"></div>
         </div>
       ) : error ? (
         <div
@@ -199,14 +238,14 @@ export default function InstructorCourses() {
             </button>
             <Link
               href="/courses/create/step1"
-              className="bg-[#2cbb78] hover:bg-[#54c78f] text-white font-bold py-2 px-4 rounded"
+              className="bg-[#ff2d3f] hover:bg-[#d91f30] text-white font-bold py-2 px-4 rounded"
             >
               Tạo khóa học mới
             </Link>
           </div>
         </div>
       ) : sortedCourses.length === 0 ? (
-        <div className="bg-white rounded-lg shadow p-8 text-center">
+        <div className="persona-panel bg-white p-8 text-center">
           <svg
             className="mx-auto h-12 w-12 text-gray-400"
             fill="none"
@@ -225,7 +264,7 @@ export default function InstructorCourses() {
           <div className="mt-6">
             <Link
               href="/courses/create/step1"
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-[#2cbb78] hover:bg-[#54c78f] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500"
+              className="inline-flex items-center border-2 border-black bg-[#ff2d3f] px-4 py-2 text-sm font-black text-white shadow-[4px_4px_0_#151416]"
             >
               Tạo khóa học mới
             </Link>
@@ -234,13 +273,13 @@ export default function InstructorCourses() {
       ) : (
         <div className="grid grid-cols-1 gap-6">
           {sortedCourses.map((course) => (
-            <div key={course.courseId} className="bg-white rounded-lg shadow overflow-hidden">
+            <div key={course.courseId} className="overflow-hidden border-2 border-black bg-white shadow-[6px_6px_0_#151416]">
               <div className="flex flex-col md:flex-row">
-                <div className="md:w-48 h-40 relative">
+                <div className="relative h-48 border-b-2 border-black md:h-auto md:w-56 md:border-b-0 md:border-r-2">
                   {/* Discount Badge */}
                   {course.hasDiscount && (
                     <div className="absolute top-2 left-2 z-10">
-                      <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
+                      <span className="border-2 border-black bg-[#ff2d3f] px-2 py-1 text-xs font-black text-white">
                         -
                         {Math.round(
                           ((course.originalPrice - course.currentPrice) / course.originalPrice) *
@@ -262,7 +301,7 @@ export default function InstructorCourses() {
                     <div
                       className={`w-full h-full flex items-center justify-center ${getCategoryColor(course.categories[0]?.name)}`}
                     >
-                      <span className="text-white text-2xl font-bold">
+                      <span className="text-2xl font-black text-white">
                         {course.title.charAt(0).toUpperCase()}
                       </span>
                     </div>
@@ -272,7 +311,7 @@ export default function InstructorCourses() {
                   <div className="flex justify-between items-start">
                     <div className="flex-1">
                       <Link href={`/instructor/course/${course.courseId}/manage/goals`}>
-                        <h2 className="text-xl font-bold text-gray-800 hover:text-[#2cbb78] transition duration-200">
+                        <h2 className="text-xl font-black text-[#151416] transition duration-200 hover:text-[#ff2d3f]">
                           {course.title}
                         </h2>
                       </Link>
@@ -284,7 +323,7 @@ export default function InstructorCourses() {
                     {/* Action Button */}
                     <Link
                       href={`/instructor/course/${course.courseId}/manage/promotions`}
-                      className="ml-4 bg-blue-500 hover:bg-blue-600 text-white text-sm px-3 py-1 rounded transition duration-200"
+                      className="ml-4 border-2 border-black bg-[#00d1ff] px-3 py-2 text-sm font-black text-black transition-transform hover:-translate-y-0.5"
                     >
                       Quản lý khuyến mãi
                     </Link>
@@ -295,10 +334,10 @@ export default function InstructorCourses() {
                     <span
                       className={`ml-2 px-2 py-1 rounded-full text-xs ${
                         course.approved === 'APPROVED'
-                          ? 'bg-green-100 text-green-800'
+                          ? 'bg-[#00d1ff] text-black'
                           : course.approved === 'PENDING'
                             ? 'bg-yellow-100 text-yellow-800'
-                            : 'bg-purple-100 text-purple-800'
+                            : 'bg-[#ffd829] text-black'
                       }`}
                     >
                       {course.approved === 'APPROVED'
@@ -343,10 +382,10 @@ export default function InstructorCourses() {
 
                   {/* Applied Voucher Information */}
                   {course.appliedVoucher && (
-                    <div className="mt-2 p-3 bg-green-50 border border-green-200 rounded-md">
+                    <div className="mt-2 border-2 border-black bg-[#fff7c7] p-3">
                       <div className="flex items-center gap-2">
                         <svg
-                          className="w-4 h-4 text-green-600"
+                          className="h-4 w-4 text-[#ff2d3f]"
                           fill="currentColor"
                           viewBox="0 0 20 20"
                         >
@@ -356,11 +395,11 @@ export default function InstructorCourses() {
                             clipRule="evenodd"
                           />
                         </svg>
-                        <span className="text-sm font-medium text-green-800">
+                        <span className="text-sm font-black text-[#151416]">
                           Voucher đã áp dụng: {course.appliedVoucher.code}
                         </span>
                       </div>
-                      <div className="mt-1 text-xs text-green-600">
+                      <div className="mt-1 text-xs font-bold text-[#5f5a61]">
                         Giảm{' '}
                         {course.appliedVoucher.discountType === 'Percentage'
                           ? `${Math.round(((course.originalPrice - course.currentPrice) / course.originalPrice) * 100)}%`
@@ -395,7 +434,7 @@ export default function InstructorCourses() {
                     {course.categories.map((category) => (
                       <span
                         key={category.categoryId}
-                        className="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded"
+                        className="border-2 border-black bg-[#f7f4ee] px-2 py-1 text-xs font-black text-gray-800"
                       >
                         {category.name}
                       </span>

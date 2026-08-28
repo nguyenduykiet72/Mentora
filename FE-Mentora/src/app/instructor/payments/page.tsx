@@ -75,7 +75,7 @@ const InstructorPaymentsPage = () => {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <div className="w-8 h-8 border-t-2 border-[#1dbe70] rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-t-2 border-[#ff2d3f] rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -91,7 +91,7 @@ const InstructorPaymentsPage = () => {
 
       {isLoadingInfo ? (
         <div className="flex justify-center items-center py-20">
-          <div className="w-8 h-8 border-t-2 border-[#1dbe70] rounded-full animate-spin"></div>
+          <div className="w-8 h-8 border-t-2 border-[#ff2d3f] rounded-full animate-spin"></div>
         </div>
       ) : error ? (
         <div className="bg-red-100 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
@@ -114,9 +114,9 @@ const InstructorPaymentsPage = () => {
                   {formatCurrency(payoutInfo.platformFee, payoutInfo.currency)}
                 </p>
               </div>
-              <div className="bg-green-50 p-4 rounded-lg">
+              <div className="bg-[#fff7c7] p-4 rounded-lg">
                 <h3 className="text-sm font-medium text-gray-500 mb-1">Số tiền thanh toán</h3>
-                <p className="text-2xl font-bold text-green-600">
+                <p className="text-2xl font-bold text-[#00a7cc]">
                   {formatCurrency(payoutInfo.payoutAmount, payoutInfo.currency)}
                 </p>
               </div>
@@ -150,7 +150,7 @@ const InstructorPaymentsPage = () => {
                   Quản lý phương thức thanh toán
                 </button>
               </div>
-              <div className="text-sm bg-green-100 text-green-800 px-3 py-1 rounded-full">
+              <div className="text-sm bg-[#fff7c7] text-[#151416] px-3 py-1 rounded-full">
                 Phương thức ưu tiên
               </div>
             </div>
